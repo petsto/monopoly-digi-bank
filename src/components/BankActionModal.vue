@@ -1,6 +1,7 @@
 <script setup>
 import { shallowRef, computed, watch } from 'vue'
 import { onClickOutside } from '@vueuse/core'
+import { useI18n } from '../composables/useI18n'
 import { useTransactions } from '../composables/useTransactions'
 import PixelAvatar from './PixelAvatar.vue'
 
@@ -21,11 +22,12 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'action-complete'])
 
+const { t } = useI18n()
 const { receiveFromBank, payToBank } = useTransactions()
 
 const modalRef = shallowRef(null)
 const amount = shallowRef('')
-const errorMessage = shallowRef('')
+const error = shallowRef(null)
 
 const isReceiving = computed(() => props.actionType === 'receive')
 const canSubmit = computed(() => Number(amount.value) > 0)
@@ -46,7 +48,7 @@ onClickOutside(modalRef, () => {
 watch(() => props.isOpen, (isOpen) => {
   if (isOpen) {
     amount.value = ''
-    errorMessage.value = ''
+    error.value = null
   }
 })
 
@@ -59,13 +61,13 @@ function setQuickAmount(value) {
 }
 
 function handleSubmit() {
-  errorMessage.value = ''
+  error.value = null
   
   const action = isReceiving.value ? receiveFromBank : payToBank
   const result = action(props.player.id, Number(amount.value))
   
   if (!result.success) {
-    errorMessage.value = result.error
+    error.value = result.error
     return
   }
   
@@ -80,7 +82,7 @@ function handleSubmit() {
       <div ref="modalRef" class="modal-content">
         <div class="flex items-center justify-between mb-4">
           <h2 class="font-display text-2xl font-bold text-gray-800">
-            {{ isReceiving ? '🏦 Receive from Bank' : '💳 Pay to Bank' }}
+            {{ isReceiving ? `🏦 ${t('bank.receiveTitle')}` : `💳 ${t('bank.payTitle')}` }}
           </h2>
           <button
             @click="handleClose"
@@ -102,7 +104,7 @@ function handleSubmit() {
               {{ player.name }}
             </span>
             <p class="text-sm opacity-80" :class="player.color.text">
-              Balance: {{ player.balance }} 🪙
+              {{ t('bank.balance') }}: {{ player.balance }} 🪙
             </p>
           </div>
         </div>
@@ -115,10 +117,7 @@ function handleSubmit() {
             {{ isReceiving ? '🏦 → 👤' : '👤 → 🏦' }}
           </span>
           <p class="font-body text-gray-600">
-            {{ isReceiving 
-              ? 'Bank gives money to ' + player.name 
-              : player.name + ' pays money to Bank' 
-            }}
+            {{ t(isReceiving ? 'bank.receiveInfo' : 'bank.payInfo', { name: player.name }) }}
           </p>
         </div>
 
@@ -153,15 +152,15 @@ function handleSubmit() {
         </div>
 
         <div v-if="isReceiving" class="text-xs text-gray-500 text-center mb-4 space-y-1">
-          <p>💡 Common: Pass Start, Bonus cards</p>
+          <p>💡 {{ t('bank.receiveHint') }}</p>
         </div>
         
         <div v-else class="text-xs text-gray-500 text-center mb-4 space-y-1">
-          <p>💡 Common: Taxes, Fees, Penalties</p>
+          <p>💡 {{ t('bank.payHint') }}</p>
         </div>
 
-        <p v-if="errorMessage" class="text-monopoly-red font-semibold text-center mb-4">
-          {{ errorMessage }}
+        <p v-if="error" class="text-monopoly-red font-semibold text-center mb-4">
+          {{ t(error.key, error.params) }}
         </p>
 
         <button
@@ -173,7 +172,7 @@ function handleSubmit() {
             ? (isReceiving ? 'bg-monopoly-green hover:bg-monopoly-green/90' : 'bg-monopoly-red hover:bg-monopoly-red/90')
             : 'bg-gray-300 cursor-not-allowed shadow-none'"
         >
-          {{ isReceiving ? 'Receive' : 'Pay' }} {{ Number(amount || 0) }} 🪙
+          {{ t(isReceiving ? 'bank.receive' : 'bank.pay') }} {{ Number(amount || 0) }} 🪙
         </button>
       </div>
     </div>

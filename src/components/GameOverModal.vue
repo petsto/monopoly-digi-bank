@@ -1,6 +1,7 @@
 <script setup>
 import { shallowRef, watch } from 'vue'
 import { useGameState } from '../composables/useGameState'
+import { useI18n } from '../composables/useI18n'
 import { useTransactions } from '../composables/useTransactions'
 import PixelAvatar from './PixelAvatar.vue'
 
@@ -13,6 +14,7 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'restart', 'new-game'])
 
+const { t } = useI18n()
 const { gameState, restartGame, fullReset } = useGameState()
 const { clearHistory } = useTransactions()
 
@@ -71,7 +73,7 @@ function handleNewGame() {
         </div>
         
         <h2 class="font-display text-3xl font-bold text-gray-800 mb-2">
-          Game Over!
+          {{ t('gameOver.title') }}
         </h2>
         
         <div 
@@ -80,7 +82,7 @@ function handleNewGame() {
           :class="gameState.winner.color?.bg || 'bg-bank-gold'"
         >
           <p class="opacity-80 font-body text-sm mb-2" :class="gameState.winner.color?.text || 'text-white'">
-            🎉 Winner 🎉
+            🎉 {{ t('gameOver.winner') }} 🎉
           </p>
           <div class="avatar-tile w-28 mx-auto mb-3 p-2 pt-5">
             <PixelAvatar :avatar-id="gameState.winner.avatarId" mood="happy" />
@@ -100,7 +102,7 @@ function handleNewGame() {
         </div>
 
         <div v-if="gameState.bankruptPlayers.length > 0" class="mb-6">
-          <p class="text-sm text-gray-500 mb-2">Bankrupt players:</p>
+          <p class="text-sm text-gray-500 mb-2">{{ t('gameOver.bankruptPlayers') }}:</p>
           <div class="flex flex-wrap justify-center gap-2">
             <span
               v-for="player in gameState.bankruptPlayers"
@@ -118,14 +120,14 @@ function handleNewGame() {
             @click="handleRestart"
             class="w-full btn-primary bg-monopoly-green hover:bg-monopoly-green/90 text-lg"
           >
-            🔄 Play Again (Same Players)
+            🔄 {{ t('gameOver.playAgain') }}
           </button>
           
           <button
             @click="handleNewGame"
             class="w-full btn-secondary text-monopoly-blue hover:bg-monopoly-blue/10"
           >
-            👥 New Game (New Players)
+            👥 {{ t('gameOver.newGame') }}
           </button>
         </div>
       </div>

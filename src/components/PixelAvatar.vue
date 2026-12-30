@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from '../composables/useI18n'
 import { getAvatar } from '../avatars'
 import { compileSprite, SPRITE_SIZE } from '../avatars/sprite'
 
@@ -15,6 +16,8 @@ const props = defineProps({
   },
 })
 
+const { t } = useI18n()
+
 const avatar = computed(() => getAvatar(props.avatarId))
 const sprite = computed(() => compileSprite(avatar.value))
 
@@ -28,7 +31,7 @@ const offset = `-${(Math.random() * 4).toFixed(2)}s`
     :class="[`mood-${mood}`, `motion-${sprite.motion}`]"
     :style="{ '--offset': offset }"
     role="img"
-    :aria-label="avatar.name"
+    :aria-label="t(`avatar.${avatar.id}`)"
   >
     <svg :viewBox="`0 0 ${SPRITE_SIZE} ${SPRITE_SIZE}`" shape-rendering="crispEdges" aria-hidden="true">
       <g v-for="(frame, i) in sprite.frames" :key="i" :class="`frame-${i}`">

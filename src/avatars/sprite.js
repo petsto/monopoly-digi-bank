@@ -2,8 +2,7 @@
  * Pixel-art avatar format
  * -----------------------
  * {
- *   id:      unique kebab-case string (saved in localStorage - do not rename),
- *   name:    short label shown to players,
+ *   id:      unique kebab-case string (saved in localStorage - do not rename; its label is `avatar.<id>` in src/i18n/locales),
  *   motion:  'bob' | 'hop' | 'float' | 'sway' | 'zoom' - idle movement of the whole sprite,
  *   palette: { char: '#hex' } - '.' is always transparent,
  *   rows:    32 strings of 32 chars,

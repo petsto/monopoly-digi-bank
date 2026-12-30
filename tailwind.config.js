@@ -23,7 +23,8 @@ export default {
         'board-brown': '#8B4513',
       },
       fontFamily: {
-        'display': ['Fredoka', 'Comic Sans MS', 'cursive'],
+        // Fredoka has no Cyrillic, so those letters fall through to Nunito
+        'display': ['Fredoka', 'Nunito', 'Comic Sans MS', 'cursive'],
         'body': ['Nunito', 'sans-serif'],
       },
       boxShadow: {

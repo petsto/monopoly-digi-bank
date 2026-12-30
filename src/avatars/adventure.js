@@ -1,6 +1,6 @@
 export default [
   {
-    id: 'robot', name: 'Robot', motion: 'bob', lid: '#1d4059',
+    id: 'robot', motion: 'bob', lid: '#1d4059',
     palette: { K: '#2b2233', E: '#7dff9a', H: '#ffffff', B: '#6fb7e0', L: '#a9dcf5', W: '#e9f7ff', D: '#4689b5', N: '#2f6690', S: '#27506b', s: '#1a3a50', R: '#ff5d5d', r: '#c93a4a', Y: '#ffd23f', G: '#3ec46a' },
     rows: [
       '...............KK...............',
@@ -57,7 +57,7 @@ export default [
     },
   },
   {
-    id: 'squid', name: 'Squid', motion: 'float', lid: '#f07a2c',
+    id: 'squid', motion: 'float', lid: '#f07a2c',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', O: '#ff8a3d', L: '#ffb072', W: '#ffe0bd', D: '#dd6424', R: '#b84818', P: '#ff6f7d', M: '#7a2030', T: '#ff9fa8' },
     rows: [
       '...............KK...............',
@@ -113,7 +113,7 @@ export default [
     },
   },
   {
-    id: 't-rex', name: 'T-Rex', motion: 'hop', lid: '#4bb050',
+    id: 't-rex', motion: 'hop', lid: '#4bb050',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', G: '#5cc25a', L: '#a8ec8a', D: '#3d9a4a', N: '#276b3c', C: '#f8efb4', c: '#e0cb86', W: '#fffdf4', M: '#7a2030', P: '#ff7f86' },
     rows: [
       '...............KKK..............',
@@ -163,7 +163,7 @@ export default [
     },
   },
   {
-    id: 'dragon', name: 'Dragon', motion: 'float', lid: '#cf3b46',
+    id: 'dragon', motion: 'float', lid: '#cf3b46',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', R: '#e8474f', L: '#ff8a80', D: '#b52f3c', N: '#7d1f2e', Y: '#ffd23f', y: '#fff0a0', O: '#ff9f43', o: '#d9702a', W: '#fffdf4' },
     rows: [
       '.......KK..............KK.......',
@@ -218,7 +218,7 @@ export default [
     },
   },
   {
-    id: 'ninja', name: 'Ninja', motion: 'zoom', lid: '#f0b685',
+    id: 'ninja', motion: 'zoom', lid: '#f0b685',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', N: '#4a5284', L: '#7d88c4', l: '#a9b3e6', S: '#343a63', R: '#f0433f', r: '#b52a3a', Q: '#ff8078', W: '#eef1ff', G: '#a9b0cc', F: '#ffcf9f', f: '#e8a878' },
     rows: [
       '................................',
@@ -271,7 +271,7 @@ export default [
     },
   },
   {
-    id: 'pirate', name: 'Pirate', motion: 'sway', lid: '#f0b685',
+    id: 'pirate', motion: 'sway', lid: '#f0b685',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', N: '#54476b', n: '#3f3454', L: '#7f6fa0', W: '#fdfcff', g: '#cfc8dd', Y: '#ffd23f', y: '#fff0a0', o: '#d9962a', F: '#ffcf9f', S: '#eca878', P: '#ff9f8a', B: '#8a5634', b: '#653a26', T: '#b57a4c', R: '#d9434a', M: '#7a2030' },
     rows: [
       '............KKKKKKKK............',
@@ -316,7 +316,7 @@ export default [
     },
   },
   {
-    id: 'astronaut', name: 'Astronaut', motion: 'float', lid: '#f0b685',
+    id: 'astronaut', motion: 'float', lid: '#f0b685',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', W: '#fdfdff', G: '#d3dbec', g: '#9eabc9', O: '#ff8a3d', o: '#d4601f', L: '#ffbd80', F: '#ffcf9f', S: '#eca878', P: '#ff9f8a', B: '#3f8fe0', R: '#f0433f', Y: '#ffd23f', h: '#8a5634', b: '#5f3823', T: '#b57a4c', s: '#4a5a86', M: '#7a2030', V: '#bfe6ff' },
     rows: [
       '................................',
@@ -370,7 +370,7 @@ export default [
     },
   },
   {
-    id: 'knight', name: 'Knight', motion: 'bob', lid: '#3a3550',
+    id: 'knight', motion: 'bob', lid: '#3a3550',
     palette: { K: '#2b2233', E: '#8fe6ff', H: '#ffffff', R: '#f0433f', r: '#b52a3a', Q: '#ff8a7a', G: '#a9b6cf', L: '#d6dff0', W: '#fafcff', D: '#7a88a6', d: '#56627f', Y: '#ffd23f', y: '#fff0a0', o: '#d9962a', S: '#3a3550', s: '#28233c', B: '#3f6fd0', b: '#2c4fa0' },
     rows: [
       '..............KKKKKKKKKKKK......',
@@ -431,7 +431,7 @@ export default [
     },
   },
   {
-    id: 'race-car', name: 'Race Car', motion: 'zoom', lid: '#a9d9f2',
+    id: 'race-car', motion: 'zoom', lid: '#a9d9f2',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', R: '#f0433f', L: '#ff938a', l: '#ffd0c8', D: '#c02f3e', N: '#861f34', W: '#fdfdff', V: '#d8f1ff', v: '#a9d9f2', Y: '#ffe066', o: '#f2a62e', T: '#4a4458', t: '#6c667e', G: '#d5d9e8', g: '#9298b4', P: '#ff9f9a', M: '#7a2030', c: '#b9b2c0' },
     rows: [
       '................................',
@@ -476,7 +476,7 @@ export default [
     },
   },
   {
-    id: 'rocket', name: 'Rocket', motion: 'hop', lid: '#dfe5f2',
+    id: 'rocket', motion: 'hop', lid: '#dfe5f2',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', R: '#f0433f', L: '#ff9d94', D: '#b52f3c', W: '#fdfdff', G: '#d3dbec', g: '#a3b0cd', B: '#3f8fe0', b: '#2c66ac', l: '#8fc4ff', P: '#ff9fae', O: '#ff8a3d', o: '#e8541f', Y: '#ffe066', M: '#7a2030' },
     rows: [
       '...............KK...............',
@@ -522,7 +522,7 @@ export default [
     },
   },
   {
-    id: 'shark', name: 'Shark', motion: 'sway', lid: '#4f8dc4',
+    id: 'shark', motion: 'sway', lid: '#4f8dc4',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', B: '#5b9bd0', L: '#a4d3f2', l: '#d8f0ff', D: '#3f77ad', N: '#2b5585', W: '#fdfdff', G: '#d5e2ef', g: '#a9bfd6', R: '#e8474f', M: '#7a2030', P: '#ff9aa0' },
     rows: [
       '................KK..............',
@@ -581,7 +581,7 @@ export default [
     },
   },
   {
-    id: 'alien', name: 'Alien', motion: 'float', lid: '#7ccb48',
+    id: 'alien', motion: 'float', lid: '#7ccb48',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', G: '#93dc5c', L: '#d3f7a4', D: '#5fae3a', N: '#3f8030', Y: '#ffe066', y: '#fffbd0', o: '#e8a62e', W: '#f4f6ff', U: '#d8dcf0', S: '#9a9fc4', s: '#6c7099', C: '#ff5fa2', c: '#c93a7c', P: '#ff9fb0', M: '#2f5a28', B: '#6fd6ff' },
     rows: [
       '.....K..........................',
@@ -629,7 +629,7 @@ export default [
     },
   },
   {
-    id: 'wizard', name: 'Wizard', motion: 'bob', lid: '#f0b685',
+    id: 'wizard', motion: 'bob', lid: '#f0b685',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', P: '#4468d8', L: '#86a5ff', D: '#2f479c', N: '#22326f', Y: '#ffd23f', y: '#fff3b0', o: '#d9962a', F: '#ffcf9f', S: '#eca878', W: '#fdfdff', G: '#d8deee', g: '#a9b3cf', Q: '#ff9f8a', b: '#b57a4c', M: '#7a2030' },
     rows: [
       '................KKKKKKKK........',
@@ -672,7 +672,7 @@ export default [
     },
   },
   {
-    id: 'tiger', name: 'Tiger', motion: 'hop', lid: '#e07f22',
+    id: 'tiger', motion: 'hop', lid: '#e07f22',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', O: '#ff9a2e', L: '#ffc56e', D: '#dd7420', P: '#ffb3a8', W: '#fff3de', S: '#ecd0b0', N: '#f0607a', C: '#ff8f8a' },
     rows: [
       '................................',
@@ -726,7 +726,7 @@ export default [
     },
   },
   {
-    id: 'bear', name: 'Bear', motion: 'sway', lid: '#8f5932',
+    id: 'bear', motion: 'sway', lid: '#8f5932',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', B: '#a86b3f', L: '#cf9560', D: '#80502f', R: '#5c3826', P: '#f0b890', C: '#f6dcb4', S: '#dcb585', O: '#f29a1f', Y: '#ffc93c', G: '#ffe88f', T: '#ff6f7d', M: '#6b2433', Q: '#e98a73', Z: '#c4641c' },
     rows: [
       '................................',
@@ -771,7 +771,7 @@ export default [
     },
   },
   {
-    id: 'wolf', name: 'Wolf', motion: 'bob', lid: '#7580a0',
+    id: 'wolf', motion: 'bob', lid: '#7580a0',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', G: '#8f9bb8', L: '#b9c4da', D: '#66718f', R: '#474f6b', W: '#f3f5fb', S: '#cdd4e6', P: '#f2a0a8', N: '#c9687c', T: '#ff6f7d', M: '#7a2030' },
     rows: [
       '................................',
@@ -824,7 +824,7 @@ export default [
     },
   },
   {
-    id: 'monkey', name: 'Monkey', motion: 'hop', lid: '#e0a272',
+    id: 'monkey', motion: 'hop', lid: '#e0a272',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', B: '#8a5636', L: '#b07a4e', D: '#653b28', F: '#f8c89a', G: '#ffe0bd', S: '#e2a274', N: '#9c5a3c', C: '#f58f80', Y: '#ffd94a', O: '#e0a020', W: '#fff3b0', M: '#7a2f35' },
     rows: [
       '..............K..KK.............',
@@ -879,7 +879,7 @@ export default [
     },
   },
   {
-    id: 'frog', name: 'Frog', motion: 'hop', lid: '#38a767',
+    id: 'frog', motion: 'hop', lid: '#38a767',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', G: '#45c47a', L: '#8fe8a8', D: '#2f9c62', R: '#1f7050', B: '#f3f4be', S: '#cfdc92', P: '#ff9ba6', T: '#ff6f7d', U: '#ffa3ab', M: '#7a2030' },
     rows: [
       '................................',
@@ -927,7 +927,7 @@ export default [
     },
   },
   {
-    id: 'crab', name: 'Crab', motion: 'sway', lid: '#d8402f',
+    id: 'crab', motion: 'sway', lid: '#d8402f',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', R: '#f5563d', L: '#ff9478', D: '#cb3a2e', Q: '#912838', W: '#ffd2b8', P: '#ffa3ad', M: '#7a2030', T: '#ff8f8a' },
     rows: [
       '................................',
@@ -980,7 +980,7 @@ export default [
     },
   },
   {
-    id: 'skeleton', name: 'Skeleton', motion: 'sway', lid: '#d5cfe0',
+    id: 'skeleton', motion: 'sway', lid: '#d5cfe0',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', W: '#fffdf4', S: '#dcd6e6', D: '#aea6c4', R: '#7d7496', N: '#4a4160' },
     rows: [
       '................................',
@@ -1029,7 +1029,7 @@ export default [
     },
   },
   {
-    id: 'superhero', name: 'Superhero', motion: 'float', lid: '#189a92',
+    id: 'superhero', motion: 'float', lid: '#189a92',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', B: '#5b3a2c', L: '#8a5a3c', D: '#3e2723', F: '#d99a68', G: '#efb786', S: '#b87548', T: '#25bdb2', U: '#74e6da', V: '#17877f', Y: '#ffc93c', O: '#e8922a', Q: '#b8621f', R: '#f0603c', N: '#b83c2e', W: '#fff8e8', C: '#ea7f62' },
     rows: [
       '..............KKKKKK............',
@@ -1081,7 +1081,7 @@ export default [
     },
   },
   {
-    id: 'viking', name: 'Viking', motion: 'bob', lid: '#e3aa7c',
+    id: 'viking', motion: 'bob', lid: '#e3aa7c',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', G: '#a9b6d0', L: '#dde6f5', D: '#7583a6', N: '#525b7c', Y: '#ffcf45', O: '#d99224', I: '#fff0cc', J: '#dfc08e', F: '#fbcb9c', S: '#e5a677', P: '#f58f78', B: '#e8752c', A: '#ffa254', C: '#bc511e', R: '#8c3818', M: '#7a2030', T: '#ff6f7d' },
     rows: [
       '...K........................K...',
@@ -1134,7 +1134,7 @@ export default [
     },
   },
   {
-    id: 'monster', name: 'Monster', motion: 'hop', lid: '#8648cc',
+    id: 'monster', motion: 'hop', lid: '#8648cc',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', U: '#a066ea', L: '#cda2ff', D: '#7a43c0', R: '#54308c', Y: '#ffd34d', O: '#d9932a', G: '#fff0b0', W: '#fff8ea', M: '#6b1f45', T: '#ff7f92', P: '#f090d0' },
     rows: [
       '....K.........K...K........K....',
@@ -1194,7 +1194,7 @@ export default [
     },
   },
   {
-    id: 'lion', name: 'Lion', motion: 'bob', lid: '#e3a02f',
+    id: 'lion', motion: 'bob', lid: '#e3a02f',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', B: '#c4622c', A: '#e58a42', C: '#96431f', R: '#6e2d1c', Y: '#ffc94e', L: '#ffe59a', D: '#e39e32', W: '#fff3dc', S: '#efd0a0', P: '#ffa598', N: '#8a3b34', M: '#7a2030', T: '#ff6f7d' },
     rows: [
       '................................',
@@ -1245,7 +1245,7 @@ export default [
     },
   },
   {
-    id: 'football', name: 'Football', motion: 'hop', lid: '#d3d9e8',
+    id: 'football', motion: 'hop', lid: '#d3d9e8',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', W: '#fffdf6', S: '#dbe1ee', D: '#b2bdd4', G: '#8f9ab6', B: '#453f5e', A: '#6f6890', P: '#ff9fa8', M: '#7a2030', T: '#ff6f7d', R: '#35b56a', L: '#8ce8a4', Q: '#1f7a4e', Y: '#ffd34d', F: '#f4f0ff' },
     rows: [
       '................................',
