@@ -4,6 +4,7 @@ import { onClickOutside } from '@vueuse/core'
 import { useGameState } from '../composables/useGameState'
 import { useTransactions } from '../composables/useTransactions'
 import PlayerCard from './PlayerCard.vue'
+import PixelAvatar from './PixelAvatar.vue'
 
 const props = defineProps({
   isOpen: {
@@ -105,7 +106,7 @@ function goBack() {
 <template>
   <Teleport to="body">
     <div v-if="isOpen" class="modal-overlay">
-      <div ref="modalRef" class="modal-content max-w-lg">
+      <div ref="modalRef" class="modal-content max-w-lg max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between mb-4">
           <button
             v-if="step > 1"
@@ -138,6 +139,9 @@ function goBack() {
 
         <div v-else-if="step === 2" class="space-y-3">
           <div class="flex items-center gap-2 p-3 rounded-2xl" :class="fromPlayer.color.bg">
+            <div class="avatar-tile w-10 shrink-0 p-0.5">
+              <PixelAvatar :avatar-id="fromPlayer.avatarId" />
+            </div>
             <span class="font-display font-bold" :class="fromPlayer.color.text">
               {{ fromPlayer.name }} pays →
             </span>
@@ -156,17 +160,23 @@ function goBack() {
         <div v-else-if="step === 3" class="space-y-4">
           <div class="flex items-center justify-center gap-3 p-4 bg-gray-50 rounded-2xl">
             <div 
-              class="px-3 py-2 rounded-xl font-display font-bold"
+              class="px-3 py-2 rounded-xl font-display font-bold min-w-0 flex flex-col items-center gap-1"
               :class="[fromPlayer.color.bg, fromPlayer.color.text]"
             >
-              {{ fromPlayer.name }}
+              <div class="avatar-tile w-16 p-1">
+                <PixelAvatar :avatar-id="fromPlayer.avatarId" />
+              </div>
+              <span class="truncate max-w-full">{{ fromPlayer.name }}</span>
             </div>
             <span class="text-2xl">→</span>
             <div 
-              class="px-3 py-2 rounded-xl font-display font-bold"
+              class="px-3 py-2 rounded-xl font-display font-bold min-w-0 flex flex-col items-center gap-1"
               :class="[toPlayer.color.bg, toPlayer.color.text]"
             >
-              {{ toPlayer.name }}
+              <div class="avatar-tile w-16 p-1">
+                <PixelAvatar :avatar-id="toPlayer.avatarId" />
+              </div>
+              <span class="truncate max-w-full">{{ toPlayer.name }}</span>
             </div>
           </div>
 
@@ -208,6 +218,7 @@ function goBack() {
 
           <button
             @click="handleTransfer"
+            data-own-sound
             :disabled="!canTransfer"
             class="w-full btn-primary text-lg"
             :class="canTransfer 

@@ -2,6 +2,7 @@
 import { shallowRef, computed, watch } from 'vue'
 import { onClickOutside } from '@vueuse/core'
 import { useTransactions } from '../composables/useTransactions'
+import PixelAvatar from './PixelAvatar.vue'
 
 const props = defineProps({
   isOpen: {
@@ -93,18 +94,14 @@ function handleSubmit() {
           class="flex items-center gap-3 p-4 rounded-2xl mb-4"
           :class="player.color.bg"
         >
-          <div 
-            class="w-10 h-10 rounded-full bg-white/30 flex items-center justify-center 
-                   font-display font-bold text-lg"
-            :class="player.color.text"
-          >
-            {{ player.name.charAt(0).toUpperCase() }}
+          <div class="avatar-tile w-14 shrink-0 p-1">
+            <PixelAvatar :avatar-id="player.avatarId" />
           </div>
           <div class="flex-1">
             <span class="font-display font-bold" :class="player.color.text">
               {{ player.name }}
             </span>
-            <p class="text-sm" :class="player.color.text + '/80'">
+            <p class="text-sm opacity-80" :class="player.color.text">
               Balance: {{ player.balance }} 🪙
             </p>
           </div>
@@ -169,6 +166,7 @@ function handleSubmit() {
 
         <button
           @click="handleSubmit"
+          data-own-sound
           :disabled="!canSubmit"
           class="w-full btn-primary text-lg"
           :class="canSubmit 

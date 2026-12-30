@@ -37,6 +37,10 @@
            backdrop-blur-sm transition-all duration-300;
   }
   
+  .avatar-tile {
+    @apply rounded-xl bg-board-cream border-2 border-black/10 overflow-hidden;
+  }
+  
   .input-playful {
     @apply w-full px-4 py-3 rounded-2xl border-3 border-gray-200
            font-body text-lg focus:outline-none focus:border-monopoly-blue

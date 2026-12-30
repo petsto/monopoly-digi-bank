@@ -1,12 +1,15 @@
 <script setup>
-import { shallowRef, computed } from 'vue'
+import { shallowRef, computed, onBeforeUnmount, useTemplateRef, watch } from 'vue'
 import { useGameState } from '../composables/useGameState'
 import { useTransactions } from '../composables/useTransactions'
+import { useSound } from '../composables/useSound'
+import { COIN_FLIGHT_MS, centerOf, floatText, flyCoins, puff, sparkle } from '../composables/useEffects'
 import PlayerCard from './PlayerCard.vue'
 import TransferModal from './TransferModal.vue'
 import BankActionModal from './BankActionModal.vue'
 import HistoryDrawer from './HistoryDrawer.vue'
 import GameOverModal from './GameOverModal.vue'
+import SoundToggle from './SoundToggle.vue'
 
 const { 
   gameState, 
@@ -18,6 +21,61 @@ const {
 } = useGameState()
 
 const { clearHistory } = useTransactions()
+const { play } = useSound()
+
+const BANKRUPT_SCENE_MS = 1700
+const BIG_AMOUNT = 10
+
+const bankRef = useTemplateRef('bank')
+const cardsRef = useTemplateRef('cards')
+const isGameOverShown = shallowRef(isGameOver.value)
+const timers = new Set()
+
+function later(callback, delay) {
+  const timer = setTimeout(() => {
+    timers.delete(timer)
+    callback()
+  }, delay)
+  timers.add(timer)
+}
+
+onBeforeUnmount(() => timers.forEach(clearTimeout))
+
+// Let the bankruptcy scene finish before the winner screen covers the board.
+watch(isGameOver, (isOver) => {
+  if (!isOver) {
+    isGameOverShown.value = false
+    return
+  }
+  const hasBankruptcyScene = activePlayers.value.length === 1
+  later(() => {
+    isGameOverShown.value = true
+    play('win')
+  }, hasBankruptcyScene ? BANKRUPT_SCENE_MS : 0)
+})
+
+function pointOf(playerId) {
+  if (!playerId) return centerOf(bankRef.value)
+  return centerOf(cardsRef.value?.querySelector(`[data-player-card="${playerId}"] [data-avatar]`))
+}
+
+/** Money leaves in a puff of smoke, flies over as coins and lands with a sparkle. */
+function animateMoney({ fromId, toId, amount, bankruptcy }) {
+  const from = pointOf(fromId)
+  const to = pointOf(toId)
+
+  puff(from, bankruptcy ? { size: 2.4, soot: true } : { size: fromId ? 1.2 : 0.7 })
+  play(bankruptcy ? 'bankrupt' : 'whoosh')
+  flyCoins(from, to, amount)
+  if (fromId) floatText(from, `-${amount}`, '#ff6b6b')
+
+  later(() => {
+    puff(to, { size: 0.7 })
+    sparkle(to, { count: amount >= BIG_AMOUNT ? 30 : 14 })
+    if (toId) floatText(to, `+${amount}`, '#5cf08a')
+    if (!bankruptcy) play(amount >= BIG_AMOUNT && toId ? 'jackpot' : 'coin')
+  }, COIN_FLIGHT_MS)
+}
 
 const isTransferModalOpen = shallowRef(false)
 const isBankModalOpen = shallowRef(false)
@@ -55,6 +113,7 @@ function showToast(message, type = 'success') {
 }
 
 function handleTransferComplete(result) {
+  animateMoney(result)
   if (result.bankruptcy) {
     showToast(`💸 ${result.bankruptPlayer} went bankrupt!`, 'warning')
   } else {
@@ -63,6 +122,7 @@ function handleTransferComplete(result) {
 }
 
 function handleBankActionComplete(result) {
+  animateMoney(result)
   if (result.bankruptcy) {
     showToast(`💸 ${result.bankruptPlayer} went bankrupt!`, 'warning')
   } else {
@@ -106,11 +166,12 @@ function handleFullReset() {
   <div class="min-h-screen flex flex-col">
     <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-30">
       <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-        <h1 class="font-display text-xl font-bold text-board-brown flex items-center gap-2">
+        <h1 ref="bank" class="font-display text-xl font-bold text-board-brown flex items-center gap-2">
           🎩 Monopoly Bank
         </h1>
         
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1">
+          <SoundToggle />
           <button
             @click="isHistoryOpen = true"
             class="p-2 rounded-xl hover:bg-gray-100 transition-all"
@@ -165,11 +226,12 @@ function handleFullReset() {
 
     <main class="flex-1 p-4 pb-24">
       <div class="max-w-2xl mx-auto">
-        <div :class="['grid gap-4', gridCols]">
+        <div ref="cards" :class="['grid gap-4', gridCols]">
           <PlayerCard
             v-for="player in gameState.players"
             :key="player.id"
             :player="player"
+            :data-player-card="player.id"
             @bank-action="handleBankAction"
           />
         </div>
@@ -190,10 +252,10 @@ function handleFullReset() {
 
     <div 
       v-if="toastMessage"
-      class="fixed top-20 left-1/2 -translate-x-1/2 z-50 animate-pop"
+      class="fixed bottom-28 inset-x-4 z-50 flex justify-center pointer-events-none"
     >
       <div 
-        class="px-6 py-3 rounded-2xl shadow-playful font-display font-bold"
+        class="px-6 py-3 rounded-2xl shadow-playful font-display font-bold animate-pop"
         :class="toastType === 'warning' 
           ? 'bg-monopoly-orange text-white' 
           : 'bg-white text-gray-800'"
@@ -222,7 +284,7 @@ function handleFullReset() {
     />
 
     <GameOverModal
-      :is-open="isGameOver"
+      :is-open="isGameOverShown"
       @restart="handleRestart"
       @new-game="handleNewGame"
     />

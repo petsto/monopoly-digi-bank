@@ -2,6 +2,7 @@
 import { shallowRef, watch } from 'vue'
 import { useGameState } from '../composables/useGameState'
 import { useTransactions } from '../composables/useTransactions'
+import PixelAvatar from './PixelAvatar.vue'
 
 const props = defineProps({
   isOpen: {
@@ -64,8 +65,8 @@ function handleNewGame() {
         ></div>
       </div>
 
-      <div class="modal-content text-center relative z-10 max-w-md">
-        <div class="text-6xl mb-4 animate-bounce-slow">
+      <div class="modal-content text-center relative z-10 max-w-md max-h-[95vh] overflow-y-auto">
+        <div class="text-5xl mb-2">
           🏆
         </div>
         
@@ -78,9 +79,12 @@ function handleNewGame() {
           class="p-6 rounded-2xl my-6"
           :class="gameState.winner.color?.bg || 'bg-bank-gold'"
         >
-          <p class="text-white/80 font-body text-sm mb-1">
+          <p class="opacity-80 font-body text-sm mb-2" :class="gameState.winner.color?.text || 'text-white'">
             🎉 Winner 🎉
           </p>
+          <div class="avatar-tile w-28 mx-auto mb-3 p-2 pt-5">
+            <PixelAvatar :avatar-id="gameState.winner.avatarId" mood="happy" />
+          </div>
           <h3 
             class="font-display text-4xl font-bold mb-2"
             :class="gameState.winner.color?.text || 'text-white'"
@@ -101,8 +105,9 @@ function handleNewGame() {
             <span
               v-for="player in gameState.bankruptPlayers"
               :key="player.id"
-              class="px-3 py-1 rounded-full text-sm font-semibold bg-gray-100 text-gray-500"
+              class="pl-2 pr-3 py-1 rounded-full text-sm font-semibold bg-gray-100 text-gray-500 flex items-center gap-1"
             >
+              <PixelAvatar :avatar-id="player.avatarId" mood="still" class="max-w-6 grayscale" />
               {{ player.name }}
             </span>
           </div>
