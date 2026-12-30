@@ -73,10 +73,12 @@ function handleStartGame() {
 
 <template>
   <div class="min-h-screen p-4 md:p-8 flex flex-col items-center relative">
-    <LanguageSwitcher class="absolute top-2 left-2 md:top-4 md:left-4" />
+    <div class="absolute top-2 left-2 md:top-4 md:left-4">
+      <LanguageSwitcher />
+    </div>
     <SoundToggle class="absolute top-2 right-2 md:top-4 md:right-4 text-xl" />
     <div class="w-full max-w-lg">
-      <header class="text-center mt-8 md:mt-0 mb-8">
+      <header class="text-center mt-12 md:mt-0 mb-8">
         <h1 class="font-display text-4xl md:text-5xl font-bold text-board-brown text-shadow-lg mb-2">
           🎩 {{ t('app.title') }}
         </h1>

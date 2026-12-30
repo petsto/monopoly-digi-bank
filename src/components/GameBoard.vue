@@ -167,12 +167,12 @@ function handleFullReset() {
 <template>
   <div class="min-h-screen flex flex-col">
     <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-30">
-      <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-        <h1 ref="bank" class="font-display text-xl font-bold text-board-brown flex items-center gap-2">
+      <div class="max-w-2xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between">
+        <h1 ref="bank" class="font-display text-base sm:text-xl font-bold text-board-brown whitespace-nowrap">
           🎩 {{ t('app.title') }}
         </h1>
         
-        <div class="flex items-center gap-1">
+        <div class="flex items-center sm:gap-1">
           <LanguageSwitcher compact />
           <SoundToggle />
           <button

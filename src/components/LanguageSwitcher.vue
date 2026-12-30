@@ -24,7 +24,7 @@ const { play } = useSound()
   >
     <span v-if="!compact" aria-hidden="true">🌐</span>
     <span aria-hidden="true">{{ compact ? locale.id.toUpperCase() : locale.name }}</span>
-    <span aria-hidden="true" class="text-xs opacity-60">▾</span>
+    <span v-if="!compact" aria-hidden="true" class="text-xs opacity-60">▾</span>
     <select
       v-model="localeId"
       :aria-label="t('language.label')"
