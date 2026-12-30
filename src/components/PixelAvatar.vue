@@ -33,7 +33,9 @@ const offset = `-${(Math.random() * 4).toFixed(2)}s`
     <svg :viewBox="`0 0 ${SPRITE_SIZE} ${SPRITE_SIZE}`" shape-rendering="crispEdges" aria-hidden="true">
       <g v-for="(frame, i) in sprite.frames" :key="i" :class="`frame-${i}`">
         <path v-for="path in frame.paths" :key="path.fill" :fill="path.fill" :d="path.d" />
-        <path class="lids" :fill="sprite.lid" :d="frame.eyes" />
+        <g class="lids">
+          <path v-for="path in frame.blink" :key="path.fill" :fill="path.fill" :d="path.d" />
+        </g>
       </g>
     </svg>
   </div>

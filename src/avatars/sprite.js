@@ -6,12 +6,14 @@
  *   name:    short label shown to players,
  *   motion:  'bob' | 'hop' | 'float' | 'sway' | 'zoom' - idle movement of the whole sprite,
  *   palette: { char: '#hex' } - '.' is always transparent,
- *   rows:    16 strings of 16 chars,
+ *   rows:    32 strings of 32 chars,
  *   alt:     { rowIndex: 'replacement row' } - second animation frame,
- *   lid:     '#hex' - colour that 'E' (eye) pixels turn into while blinking,
+ *   lid:     '#hex' - eyelid colour. While blinking it covers the 'E' (eye) and 'H'
+ *            (eye highlight) pixels, except the lowest one in each column, which
+ *            stays visible in the 'E' colour as the line of the closed eye,
  * }
  */
-export const SPRITE_SIZE = 16
+export const SPRITE_SIZE = 32
 
 /** Turns pixel rows into one SVG path per colour, merging horizontal runs. */
 function rowsToPaths(rows, palette) {
@@ -32,14 +34,21 @@ function rowsToPaths(rows, palette) {
   return Object.entries(pathsByColor).map(([fill, d]) => ({ fill, d }))
 }
 
-function eyesPath(rows) {
-  let d = ''
+const isEye = char => char === 'E' || char === 'H'
+
+/** Splits the eye pixels into eyelids and the line left by a closed eye. */
+function blinkPaths(rows, { lid, palette }) {
+  let lids = ''
+  let line = ''
   rows.forEach((row, y) => {
     for (let x = 0; x < row.length; x++) {
-      if (row[x] === 'E') d += `M${x} ${y}h1v1h-1z`
+      if (!isEye(row[x])) continue
+      const pixel = `M${x} ${y}h1v1h-1z`
+      if (isEye(rows[y + 1]?.[x])) lids += pixel
+      else line += pixel
     }
   })
-  return d
+  return [{ fill: lid, d: lids }, { fill: palette.E, d: line }]
 }
 
 const cache = new Map()
@@ -50,9 +59,8 @@ export function compileSprite(sprite) {
     cache.set(sprite.id, {
       frames: [sprite.rows, altRows].map(rows => ({
         paths: rowsToPaths(rows, sprite.palette),
-        eyes: eyesPath(rows),
+        blink: blinkPaths(rows, sprite),
       })),
-      lid: sprite.lid,
       motion: sprite.motion,
     })
   }
