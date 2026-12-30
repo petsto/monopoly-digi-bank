@@ -122,7 +122,7 @@ function handleClick() {
       <button
         @click.stop="emit('bank-action', { type: 'receive', player })"
         class="flex-1 py-2 rounded-xl bg-white/30 hover:bg-white/50 
-               font-display font-semibold text-sm transition-all"
+               font-display font-semibold text-xs sm:text-sm whitespace-nowrap transition-all"
         :class="player.color.text"
       >
         + {{ t('card.bank') }}
@@ -130,7 +130,7 @@ function handleClick() {
       <button
         @click.stop="emit('bank-action', { type: 'pay', player })"
         class="flex-1 py-2 rounded-xl bg-white/30 hover:bg-white/50 
-               font-display font-semibold text-sm transition-all"
+               font-display font-semibold text-xs sm:text-sm whitespace-nowrap transition-all"
         :class="player.color.text"
       >
         − {{ t('card.bank') }}
