@@ -34,6 +34,12 @@ const parade = AVATAR_SETS.flatMap(set =>
   [...set.avatars].sort(() => Math.random() - 0.5).slice(0, 3)
 )
 
+function handleStartingMoneyChange(event) {
+  setStartingMoney(event.target.value)
+  // Clearing the field when the amount is already 20 changes no state, so Vue would leave it empty.
+  event.target.value = gameState.value.startingMoney
+}
+
 async function handleSubmit(details) {
   let playerId = editingId.value
   if (playerId) {
@@ -94,7 +100,7 @@ function handleStartGame() {
           <input
             type="number"
             :value="gameState.startingMoney"
-            @input="setStartingMoney($event.target.value)"
+            @change="handleStartingMoneyChange"
             min="1"
             step="1"
             class="input-playful text-center text-xl font-bold"
