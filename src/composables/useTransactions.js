@@ -53,10 +53,9 @@ export function useTransactions() {
     const newBalance = fromPlayer.balance - transferAmount
     
     if (newBalance <= 0) {
-      updatePlayerBalance(fromPlayerId, 0)
-      markPlayerBankrupt(fromPlayerId)
-      
+      // Read the balance first: going bankrupt resets it to 0.
       const amountPaid = fromPlayer.balance
+      markPlayerBankrupt(fromPlayerId)
       updatePlayerBalance(toPlayerId, toPlayer.balance + amountPaid)
       
       addToHistory({
@@ -74,6 +73,9 @@ export function useTransactions() {
         bankruptcy: true, 
         bankruptPlayer: fromPlayer.name,
         gameEnded,
+        fromId: fromPlayerId,
+        toId: toPlayerId,
+        amount: amountPaid,
       }
     }
     
@@ -87,7 +89,7 @@ export function useTransactions() {
       amount: transferAmount,
     })
     
-    return { success: true }
+    return { success: true, fromId: fromPlayerId, toId: toPlayerId, amount: transferAmount }
   }
 
   function receiveFromBank(playerId, amount) {
@@ -114,7 +116,7 @@ export function useTransactions() {
       amount: receiveAmount,
     })
     
-    return { success: true }
+    return { success: true, toId: playerId, amount: receiveAmount }
   }
 
   function payToBank(playerId, amount) {
@@ -136,13 +138,14 @@ export function useTransactions() {
     const newBalance = player.balance - payAmount
     
     if (newBalance <= 0) {
-      updatePlayerBalance(playerId, 0)
+      // Read the balance first: going bankrupt resets it to 0.
+      const amountPaid = player.balance
       markPlayerBankrupt(playerId)
       
       addToHistory({
         type: 'bankruptcy-bank',
         from: { id: player.id, name: player.name },
-        amount: player.balance,
+        amount: amountPaid,
         attemptedAmount: payAmount,
       })
       
@@ -153,6 +156,8 @@ export function useTransactions() {
         bankruptcy: true, 
         bankruptPlayer: player.name,
         gameEnded,
+        fromId: playerId,
+        amount: amountPaid,
       }
     }
     
@@ -164,7 +169,7 @@ export function useTransactions() {
       amount: payAmount,
     })
     
-    return { success: true }
+    return { success: true, fromId: playerId, amount: payAmount }
   }
 
   function clearHistory() {

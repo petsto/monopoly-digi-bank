@@ -1,12 +1,6 @@
 import { computed } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
-
-const PLAYER_COLORS = [
-  { bg: 'bg-monopoly-red', text: 'text-white', border: 'border-monopoly-red', hex: '#E74C3C' },
-  { bg: 'bg-monopoly-blue', text: 'text-white', border: 'border-monopoly-blue', hex: '#3498DB' },
-  { bg: 'bg-monopoly-green', text: 'text-white', border: 'border-monopoly-green', hex: '#2ECC71' },
-  { bg: 'bg-monopoly-purple', text: 'text-white', border: 'border-monopoly-purple', hex: '#9B59B6' },
-]
+import { randomAvatarId } from '../avatars'
 
 const DEFAULT_STARTING_MONEY = 20
 
@@ -21,6 +15,14 @@ function createDefaultGameState() {
 }
 
 const gameState = useLocalStorage('monopoly-bank-state', createDefaultGameState())
+
+// Games saved before avatars existed get a random one per player.
+gameState.value.players.forEach(player => {
+  player.avatarId ??= randomAvatarId(gameState.value.players.map(p => p.avatarId))
+})
+if (gameState.value.winner) {
+  gameState.value.winner.avatarId ??= gameState.value.players.find(p => p.id === gameState.value.winner.id)?.avatarId
+}
 
 export function useGameState() {
   const isSetupPhase = computed(() => gameState.value.phase === 'setup')
@@ -38,16 +40,16 @@ export function useGameState() {
     gameState.value.startingMoney = Math.max(1, Number(amount) || DEFAULT_STARTING_MONEY)
   }
 
-  function addPlayer(name) {
+  function addPlayer({ name, color, avatarId }) {
     if (gameState.value.players.length >= 4) return false
     if (!name.trim()) return false
     
-    const colorIndex = gameState.value.players.length
     gameState.value.players.push({
       id: crypto.randomUUID(),
       name: name.trim(),
       balance: gameState.value.startingMoney,
-      color: PLAYER_COLORS[colorIndex],
+      color,
+      avatarId,
       isBankrupt: false,
       createdAt: Date.now(),
     })
@@ -58,17 +60,14 @@ export function useGameState() {
     const index = gameState.value.players.findIndex(p => p.id === playerId)
     if (index > -1) {
       gameState.value.players.splice(index, 1)
-      gameState.value.players.forEach((player, i) => {
-        player.color = PLAYER_COLORS[i]
-      })
     }
   }
 
-  function updatePlayerName(playerId, newName) {
-    const player = gameState.value.players.find(p => p.id === playerId)
-    if (player && newName.trim()) {
-      player.name = newName.trim()
-    }
+  function updatePlayer(playerId, { name, color, avatarId }) {
+    const player = getPlayerById(playerId)
+    if (!player || !name.trim()) return false
+    Object.assign(player, { name: name.trim(), color, avatarId })
+    return true
   }
 
   function startGame() {
@@ -150,7 +149,7 @@ export function useGameState() {
     setStartingMoney,
     addPlayer,
     removePlayer,
-    updatePlayerName,
+    updatePlayer,
     startGame,
     getPlayerById,
     updatePlayerBalance,
@@ -160,7 +159,5 @@ export function useGameState() {
     endGameManually,
     restartGame,
     fullReset,
-    PLAYER_COLORS,
-    DEFAULT_STARTING_MONEY,
   }
 }

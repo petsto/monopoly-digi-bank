@@ -1,5 +1,9 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, shallowRef, watch } from 'vue'
+import { useTransition } from '@vueuse/core'
+import { COIN_FLIGHT_MS } from '../composables/useEffects'
+import { useSound } from '../composables/useSound'
+import PixelAvatar from './PixelAvatar.vue'
 
 const props = defineProps({
   player: {
@@ -18,14 +22,38 @@ const props = defineProps({
 
 const emit = defineEmits(['select', 'bank-action'])
 
-const formattedBalance = computed(() => 
-  `${props.player.balance} 🪙`
-)
+const { chirp } = useSound()
+
+const mood = shallowRef('idle')
+const targetBalance = shallowRef(props.player.balance)
+const rollingBalance = useTransition(targetBalance, { duration: 500 })
+let timers = []
+
+// Roll the number when money moves; incoming money waits for the coins to land.
+watch(() => props.player.balance, (balance, previous) => {
+  timers.forEach(clearTimeout)
+  const delay = balance > previous ? COIN_FLIGHT_MS : 0
+  timers = [
+    setTimeout(() => {
+      targetBalance.value = balance
+      mood.value = balance > previous ? 'happy' : 'sad'
+    }, delay),
+    setTimeout(() => { mood.value = 'idle' }, delay + 1400),
+  ]
+})
+
+onBeforeUnmount(() => timers.forEach(clearTimeout))
+
+const formattedBalance = computed(() => {
+  const isRolling = rollingBalance.value !== targetBalance.value
+  return `${isRolling ? Math.round(rollingBalance.value) : targetBalance.value} 🪙`
+})
 
 const isLowBalance = computed(() => props.player.balance <= 3)
 
 function handleClick() {
   if (props.selectable && !props.player.isBankrupt) {
+    chirp(props.player.avatarId)
     emit('select', props.player)
   }
 }
@@ -44,23 +72,25 @@ function handleClick() {
     ]"
     @click="handleClick"
   >
-    <div v-if="player.isBankrupt" class="absolute inset-0 flex items-center justify-center">
+    <div v-if="player.isBankrupt" class="absolute inset-0 z-10 flex items-center justify-center">
       <span class="font-display text-2xl font-bold text-white bg-black/50 px-4 py-2 rounded-xl -rotate-12">
         BANKRUPT
       </span>
     </div>
 
-    <div class="flex items-center gap-3 mb-3">
-      <div 
-        class="w-12 h-12 rounded-full bg-white/30 flex items-center justify-center 
-               font-display font-bold text-xl shadow-inner"
-        :class="player.color.text"
-      >
-        {{ player.name.charAt(0).toUpperCase() }}
+    <div 
+      class="flex items-center gap-3 mb-3"
+      :class="{ 'flex-col sm:flex-row': !selectable }"
+    >
+      <div class="avatar-tile w-20 shrink-0 p-1.5" data-avatar>
+        <PixelAvatar
+          :avatar-id="player.avatarId"
+          :mood="player.isBankrupt ? 'still' : mood"
+        />
       </div>
       
       <h3 
-        class="font-display text-xl font-bold truncate flex-1"
+        class="font-display text-xl font-bold truncate max-w-full"
         :class="player.color.text"
       >
         {{ player.name }}
@@ -78,7 +108,7 @@ function handleClick() {
         {{ formattedBalance }}
       </span>
       
-      <p v-if="isLowBalance && !player.isBankrupt" class="text-xs mt-1 text-white/80">
+      <p v-if="isLowBalance && !player.isBankrupt" class="text-xs mt-1 opacity-80" :class="player.color.text">
         ⚠️ Low balance!
       </p>
     </div>

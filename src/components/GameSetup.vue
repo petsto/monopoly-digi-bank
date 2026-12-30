@@ -1,67 +1,87 @@
 <script setup>
-import { shallowRef, computed } from 'vue'
+import { shallowRef, computed, nextTick, useTemplateRef } from 'vue'
 import { useGameState } from '../composables/useGameState'
+import { useSound } from '../composables/useSound'
+import { centerOf, puff, sparkle } from '../composables/useEffects'
+import { AVATAR_SETS } from '../avatars'
+import PixelAvatar from './PixelAvatar.vue'
+import PlayerEditor from './PlayerEditor.vue'
+import SoundToggle from './SoundToggle.vue'
 
 const { 
   gameState, 
   addPlayer, 
+  updatePlayer,
   removePlayer, 
   setStartingMoney, 
   startGame,
-  PLAYER_COLORS,
-  DEFAULT_STARTING_MONEY,
 } = useGameState()
 
-const newPlayerName = shallowRef('')
-const errorMessage = shallowRef('')
+const { play } = useSound()
+
+const listRef = useTemplateRef('list')
+const editingId = shallowRef(null)
 
 const canAddPlayer = computed(() => gameState.value.players.length < 4)
 const canStartGame = computed(() => gameState.value.players.length >= 2)
+const editingPlayer = computed(() => gameState.value.players.find(p => p.id === editingId.value) ?? null)
+const otherPlayers = computed(() => gameState.value.players.filter(p => p.id !== editingId.value))
 
-function handleAddPlayer() {
-  errorMessage.value = ''
-  
-  if (!newPlayerName.value.trim()) {
-    errorMessage.value = 'Please enter a name'
-    return
+// A fresh editor per new player / edited player
+const editorKey = computed(() => editingId.value ?? `new-${gameState.value.players.length}`)
+
+const parade = AVATAR_SETS.flatMap(set =>
+  [...set.avatars].sort(() => Math.random() - 0.5).slice(0, 3)
+)
+
+async function handleSubmit(details) {
+  let playerId = editingId.value
+  if (playerId) {
+    updatePlayer(playerId, details)
+    editingId.value = null
+  } else {
+    if (!addPlayer(details)) return
+    playerId = gameState.value.players.at(-1).id
   }
-  
-  if (gameState.value.players.some(p => 
-    p.name.toLowerCase() === newPlayerName.value.trim().toLowerCase()
-  )) {
-    errorMessage.value = 'This name is already taken'
-    return
-  }
-  
-  const success = addPlayer(newPlayerName.value)
-  if (success) {
-    newPlayerName.value = ''
-  }
+  play('join')
+
+  await nextTick()
+  const row = listRef.value?.querySelector(`[data-player-row="${playerId}"]`)
+  row?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  const point = centerOf(row?.querySelector('[data-avatar]'))
+  puff(point, { size: 1.3 })
+  sparkle(point)
 }
 
-function handleKeypress(event) {
-  if (event.key === 'Enter') {
-    handleAddPlayer()
-  }
+function handleRemove(player, event) {
+  puff(centerOf(event.currentTarget))
+  play('remove')
+  if (editingId.value === player.id) editingId.value = null
+  removePlayer(player.id)
 }
 
 function handleStartGame() {
   if (canStartGame.value) {
     startGame()
+    play('start')
   }
 }
 </script>
 
 <template>
-  <div class="min-h-screen p-4 md:p-8 flex flex-col items-center">
+  <div class="min-h-screen p-4 md:p-8 flex flex-col items-center relative">
+    <SoundToggle class="absolute top-2 right-2 md:top-4 md:right-4 text-xl" />
     <div class="w-full max-w-lg">
-      <header class="text-center mb-8">
+      <header class="text-center mt-8 md:mt-0 mb-8">
         <h1 class="font-display text-4xl md:text-5xl font-bold text-board-brown text-shadow-lg mb-2">
           🎩 Monopoly Bank
         </h1>
         <p class="font-body text-lg text-board-brown/70">
           Set up your game!
         </p>
+        <div class="flex justify-center gap-2 mt-4" aria-hidden="true">
+          <PixelAvatar v-for="avatar in parade" :key="avatar.id" :avatar-id="avatar.id" class="max-w-10" />
+        </div>
       </header>
 
       <div class="bg-white rounded-3xl shadow-playful-lg p-6 mb-6">
@@ -106,28 +126,37 @@ function handleStartGame() {
 
         <div 
           v-if="gameState.players.length > 0"
-          class="space-y-3 mb-4"
+          ref="list"
+          class="space-y-3 mb-6"
         >
           <div
-            v-for="(player, index) in gameState.players"
+            v-for="player in gameState.players"
             :key="player.id"
+            :data-player-row="player.id"
             class="flex items-center gap-3 p-3 rounded-2xl animate-pop"
-            :class="player.color.bg"
+            :class="[player.color.bg, { 'ring-4 ring-gray-800': player.id === editingId }]"
           >
-            <div 
-              class="w-10 h-10 rounded-full bg-white/30 flex items-center justify-center font-display font-bold text-lg"
-              :class="player.color.text"
-            >
-              {{ index + 1 }}
+            <div class="avatar-tile w-14 shrink-0 p-1" data-avatar>
+              <PixelAvatar :avatar-id="player.avatarId" />
             </div>
             
-            <span class="flex-1 font-body font-bold text-lg" :class="player.color.text">
+            <span class="flex-1 min-w-0 truncate font-body font-bold text-lg" :class="player.color.text">
               {{ player.name }}
             </span>
             
             <button
-              @click="removePlayer(player.id)"
-              class="w-8 h-8 rounded-full bg-white/30 hover:bg-white/50 
+              @click="editingId = player.id"
+              class="w-9 h-9 rounded-full bg-white/30 hover:bg-white/50 
+                     flex items-center justify-center transition-all"
+              :aria-label="`Edit ${player.name}`"
+            >
+              ✏️
+            </button>
+            <button
+              @click="handleRemove(player, $event)"
+              data-own-sound
+              :aria-label="`Remove ${player.name}`"
+              class="w-9 h-9 rounded-full bg-white/30 hover:bg-white/50 
                      flex items-center justify-center transition-all"
               :class="player.color.text"
             >
@@ -136,36 +165,14 @@ function handleStartGame() {
           </div>
         </div>
 
-        <div v-if="canAddPlayer" class="space-y-3">
-          <div class="flex gap-2">
-            <input
-              v-model="newPlayerName"
-              type="text"
-              placeholder="Enter player name..."
-              maxlength="20"
-              class="input-playful flex-1"
-              @keypress="handleKeypress"
-            />
-            <button
-              @click="handleAddPlayer"
-              class="btn-primary bg-monopoly-blue hover:bg-monopoly-blue/90 px-4"
-            >
-              Add
-            </button>
-          </div>
-          
-          <p v-if="errorMessage" class="text-monopoly-red font-semibold text-sm">
-            {{ errorMessage }}
-          </p>
-          
-          <div class="flex items-center gap-2">
-            <span class="text-sm text-gray-500">Next color:</span>
-            <div 
-              class="w-6 h-6 rounded-full border-2 border-white shadow"
-              :style="{ backgroundColor: PLAYER_COLORS[gameState.players.length]?.hex }"
-            ></div>
-          </div>
-        </div>
+        <PlayerEditor
+          v-if="canAddPlayer || editingPlayer"
+          :key="editorKey"
+          :player="editingPlayer"
+          :other-players="otherPlayers"
+          @submit="handleSubmit"
+          @cancel="editingId = null"
+        />
         
         <div v-else class="text-center py-4">
           <p class="font-display text-lg text-gray-600">
@@ -176,6 +183,7 @@ function handleStartGame() {
 
       <button
         @click="handleStartGame"
+        data-own-sound
         :disabled="!canStartGame"
         class="w-full btn-primary text-xl py-4"
         :class="canStartGame 
