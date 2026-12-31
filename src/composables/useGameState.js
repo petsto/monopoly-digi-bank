@@ -72,6 +72,10 @@ export function useGameState() {
 
   function startGame() {
     if (gameState.value.players.length < 2) return false
+    // Starting coins may have changed after some players were added.
+    gameState.value.players.forEach(player => {
+      player.balance = gameState.value.startingMoney
+    })
     gameState.value.phase = 'playing'
     return true
   }
