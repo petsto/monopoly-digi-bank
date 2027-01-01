@@ -100,7 +100,7 @@ function handleClick() {
     </div>
 
     <div 
-      class="text-center py-3 rounded-2xl bg-white/20 backdrop-blur-sm"
+      class="text-center py-3 rounded-2xl bg-white/20 backdrop-blur-xs"
       :class="{ 'animate-wiggle': isLowBalance && !player.isBankrupt }"
     >
       <span 
@@ -138,9 +138,3 @@ function handleClick() {
     </div>
   </div>
 </template>
-
-<style scoped>
-.hover\:scale-102:hover {
-  transform: scale(1.02);
-}
-</style>

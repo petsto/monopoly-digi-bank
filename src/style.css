@@ -1,12 +1,52 @@
 @import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss' source('.');
+
+@theme {
+  --color-monopoly-red: #E74C3C;
+  --color-monopoly-blue: #3498DB;
+  --color-monopoly-green: #2ECC71;
+  --color-monopoly-yellow: #F1C40F;
+  --color-monopoly-purple: #9B59B6;
+  --color-monopoly-orange: #E67E22;
+  --color-monopoly-pink: #FF6B9D;
+  --color-monopoly-teal: #1ABC9C;
+  --color-monopoly-lime: #A3D93B;
+  --color-monopoly-sky: #7FD8F7;
+  --color-monopoly-midnight: #34406B;
+  --color-bank-gold: #FFD700;
+  --color-board-cream: #FFF8E7;
+  --color-board-brown: #8B4513;
+
+  /* Must cover Latin Extended and Cyrillic, so every language looks the same */
+  --font-display: 'Balsamiq Sans', 'Comic Sans MS', cursive;
+  --font-body: 'Nunito', sans-serif;
+
+  --shadow-playful: 4px 4px 0px 0px rgba(0,0,0,0.2);
+  --shadow-playful-lg: 6px 6px 0px 0px rgba(0,0,0,0.2);
+  --text-shadow-lg: 3px 3px 0px rgba(0,0,0,0.15);
+
+  --animate-wiggle: wiggle 0.5s ease-in-out infinite;
+  --animate-pop: pop 0.3s ease-out;
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
 
 @layer base {
   html {
     font-family: 'Nunito', sans-serif;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
   }
   
   body {
@@ -34,7 +74,7 @@
   
   .card-player {
     @apply rounded-3xl p-4 shadow-playful-lg border-4 border-white/50
-           backdrop-blur-sm transition-all duration-300;
+           backdrop-blur-xs transition-all duration-300;
   }
   
   .avatar-tile {
@@ -43,12 +83,12 @@
   
   .input-playful {
     @apply w-full px-4 py-3 rounded-2xl border-3 border-gray-200
-           font-body text-lg focus:outline-none focus:border-monopoly-blue
+           font-body text-lg focus:outline-hidden focus:border-monopoly-blue
            focus:ring-4 focus:ring-monopoly-blue/20 transition-all;
   }
   
   .modal-overlay {
-    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50
+    @apply fixed inset-0 bg-black/50 backdrop-blur-xs z-50
            flex items-center justify-center p-4;
   }
   
@@ -68,23 +108,5 @@
   
   .drawer-closed {
     @apply translate-x-full;
-  }
-}
-
-@layer utilities {
-  .border-3 {
-    border-width: 3px;
-  }
-  
-  .border-4 {
-    border-width: 4px;
-  }
-  
-  .text-shadow {
-    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
-  }
-  
-  .text-shadow-lg {
-    text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
   }
 }

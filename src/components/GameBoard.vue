@@ -33,6 +33,7 @@ const bankRef = useTemplateRef('bank')
 const cardsRef = useTemplateRef('cards')
 const isGameOverShown = shallowRef(isGameOver.value)
 const timers = new Set()
+let gameOverTimer = null
 
 function later(callback, delay) {
   const timer = setTimeout(() => {
@@ -40,6 +41,7 @@ function later(callback, delay) {
     callback()
   }, delay)
   timers.add(timer)
+  return timer
 }
 
 onBeforeUnmount(() => timers.forEach(clearTimeout))
@@ -47,11 +49,12 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
 // Let the bankruptcy scene finish before the winner screen covers the board.
 watch(isGameOver, (isOver) => {
   if (!isOver) {
+    clearTimeout(gameOverTimer)
     isGameOverShown.value = false
     return
   }
   const hasBankruptcyScene = activePlayers.value.length === 1
-  later(() => {
+  gameOverTimer = later(() => {
     isGameOverShown.value = true
     play('win')
   }, hasBankruptcyScene ? BANKRUPT_SCENE_MS : 0)
@@ -166,7 +169,7 @@ function handleFullReset() {
 
 <template>
   <div class="min-h-screen flex flex-col">
-    <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-30">
+    <header class="bg-white/80 backdrop-blur-xs shadow-xs sticky top-0 z-30">
       <div class="max-w-2xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between">
         <h1 ref="bank" class="font-display text-base sm:text-xl font-bold text-board-brown whitespace-nowrap">
           🎩 {{ t('app.title') }}
@@ -241,11 +244,11 @@ function handleFullReset() {
       </div>
     </main>
 
-    <div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-board-cream via-board-cream to-transparent">
+    <div class="fixed bottom-0 left-0 right-0 p-4 bg-linear-to-t from-board-cream via-board-cream to-transparent">
       <div class="max-w-2xl mx-auto">
         <button
           @click="openTransferModal"
-          class="w-full btn-primary bg-gradient-to-r from-monopoly-blue to-monopoly-purple 
+          class="w-full btn-primary bg-linear-to-r from-monopoly-blue to-monopoly-purple 
                  hover:from-monopoly-blue/90 hover:to-monopoly-purple/90 text-xl py-4"
         >
           💸 {{ t('board.transfer') }}
