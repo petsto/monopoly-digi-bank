@@ -1,9 +1,11 @@
 <script setup>
 import { shallowRef, computed, nextTick, useTemplateRef } from 'vue'
 import { useGameState } from '../composables/useGameState'
+import { useI18n } from '../composables/useI18n'
 import { useSound } from '../composables/useSound'
 import { centerOf, puff, sparkle } from '../composables/useEffects'
 import { AVATAR_SETS } from '../avatars'
+import LanguageSwitcher from './LanguageSwitcher.vue'
 import PixelAvatar from './PixelAvatar.vue'
 import PlayerEditor from './PlayerEditor.vue'
 import SoundToggle from './SoundToggle.vue'
@@ -17,6 +19,7 @@ const {
   startGame,
 } = useGameState()
 
+const { t } = useI18n()
 const { play } = useSound()
 
 const listRef = useTemplateRef('list')
@@ -76,14 +79,17 @@ function handleStartGame() {
 
 <template>
   <div class="min-h-screen p-4 md:p-8 flex flex-col items-center relative">
+    <div class="absolute top-2 left-2 md:top-4 md:left-4">
+      <LanguageSwitcher />
+    </div>
     <SoundToggle class="absolute top-2 right-2 md:top-4 md:right-4 text-xl" />
     <div class="w-full max-w-lg">
-      <header class="text-center mt-8 md:mt-0 mb-8">
+      <header class="text-center mt-12 md:mt-0 mb-8">
         <h1 class="font-display text-4xl md:text-5xl font-bold text-board-brown text-shadow-lg mb-2">
-          🎩 Monopoly Bank
+          🎩 {{ t('app.title') }}
         </h1>
         <p class="font-body text-lg text-board-brown/70">
-          Set up your game!
+          {{ t('setup.subtitle') }}
         </p>
         <div class="flex justify-center gap-2 mt-4" aria-hidden="true">
           <PixelAvatar v-for="avatar in parade" :key="avatar.id" :avatar-id="avatar.id" class="max-w-10" />
@@ -92,7 +98,7 @@ function handleStartGame() {
 
       <div class="bg-white rounded-3xl shadow-playful-lg p-6 mb-6">
         <h2 class="font-display text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-          🪙 Starting Coins
+          🪙 {{ t('setup.startingCoins') }}
         </h2>
         
         <div class="flex items-center gap-3">
@@ -124,7 +130,7 @@ function handleStartGame() {
 
       <div class="bg-white rounded-3xl shadow-playful-lg p-6 mb-6">
         <h2 class="font-display text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-          👥 Players
+          👥 {{ t('setup.players') }}
           <span class="text-sm font-normal text-gray-500">
             ({{ gameState.players.length }}/4)
           </span>
@@ -154,14 +160,14 @@ function handleStartGame() {
               @click="editingId = player.id"
               class="w-9 h-9 rounded-full bg-white/30 hover:bg-white/50 
                      flex items-center justify-center transition-all"
-              :aria-label="`Edit ${player.name}`"
+              :aria-label="t('setup.editPlayer', { name: player.name })"
             >
               ✏️
             </button>
             <button
               @click="handleRemove(player, $event)"
               data-own-sound
-              :aria-label="`Remove ${player.name}`"
+              :aria-label="t('setup.removePlayer', { name: player.name })"
               class="w-9 h-9 rounded-full bg-white/30 hover:bg-white/50 
                      flex items-center justify-center transition-all"
               :class="player.color.text"
@@ -182,7 +188,7 @@ function handleStartGame() {
         
         <div v-else class="text-center py-4">
           <p class="font-display text-lg text-gray-600">
-            🎉 Maximum players reached!
+            🎉 {{ t('setup.maxPlayers') }}
           </p>
         </div>
       </div>
@@ -196,7 +202,7 @@ function handleStartGame() {
           ? 'bg-monopoly-green hover:bg-monopoly-green/90' 
           : 'bg-gray-300 cursor-not-allowed shadow-none'"
       >
-        {{ canStartGame ? '🎲 Start Game!' : 'Add at least 2 players' }}
+        {{ canStartGame ? `🎲 ${t('setup.start')}` : t('setup.needPlayers') }}
       </button>
     </div>
   </div>

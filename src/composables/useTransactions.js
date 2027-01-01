@@ -1,12 +1,14 @@
 import { computed } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
 import { useGameState } from './useGameState'
+import { useI18n } from './useI18n'
 
 const MAX_HISTORY_LENGTH = 50
 
 const transactionHistory = useLocalStorage('monopoly-bank-history', [])
 
 export function useTransactions() {
+  const { t } = useI18n()
   const { 
     getPlayerById, 
     updatePlayerBalance, 
@@ -38,16 +40,16 @@ export function useTransactions() {
     const toPlayer = getPlayerById(toPlayerId)
     
     if (!fromPlayer || !toPlayer) {
-      return { success: false, error: 'Player not found' }
+      return { success: false, error: { key: 'error.playerNotFound' } }
     }
     
     if (fromPlayer.isBankrupt) {
-      return { success: false, error: `${fromPlayer.name} is bankrupt` }
+      return { success: false, error: { key: 'error.isBankrupt', params: { name: fromPlayer.name } } }
     }
     
     const transferAmount = Math.abs(Number(amount))
     if (transferAmount <= 0) {
-      return { success: false, error: 'Invalid amount' }
+      return { success: false, error: { key: 'error.invalidAmount' } }
     }
 
     const newBalance = fromPlayer.balance - transferAmount
@@ -96,16 +98,16 @@ export function useTransactions() {
     const player = getPlayerById(playerId)
     
     if (!player) {
-      return { success: false, error: 'Player not found' }
+      return { success: false, error: { key: 'error.playerNotFound' } }
     }
     
     if (player.isBankrupt) {
-      return { success: false, error: `${player.name} is bankrupt` }
+      return { success: false, error: { key: 'error.isBankrupt', params: { name: player.name } } }
     }
     
     const receiveAmount = Math.abs(Number(amount))
     if (receiveAmount <= 0) {
-      return { success: false, error: 'Invalid amount' }
+      return { success: false, error: { key: 'error.invalidAmount' } }
     }
     
     updatePlayerBalance(playerId, player.balance + receiveAmount)
@@ -123,16 +125,16 @@ export function useTransactions() {
     const player = getPlayerById(playerId)
     
     if (!player) {
-      return { success: false, error: 'Player not found' }
+      return { success: false, error: { key: 'error.playerNotFound' } }
     }
     
     if (player.isBankrupt) {
-      return { success: false, error: `${player.name} is bankrupt` }
+      return { success: false, error: { key: 'error.isBankrupt', params: { name: player.name } } }
     }
     
     const payAmount = Math.abs(Number(amount))
     if (payAmount <= 0) {
-      return { success: false, error: 'Invalid amount' }
+      return { success: false, error: { key: 'error.invalidAmount' } }
     }
     
     const newBalance = player.balance - payAmount
@@ -176,22 +178,18 @@ export function useTransactions() {
     transactionHistory.value = []
   }
 
-  function formatTransaction(transaction) {
-    const amount = `${transaction.amount} 🪙`
-    
-    switch (transaction.type) {
+  function formatTransaction({ type, from, to, amount }) {
+    const params = { from: from?.name, to: to?.name, amount: `${amount} 🪙` }
+
+    switch (type) {
       case 'player-transfer':
-        return `${transaction.from.name} paid ${transaction.to.name} ${amount}`
       case 'bank-give':
-        return `Bank gave ${transaction.to.name} ${amount}`
       case 'bank-take':
-        return `${transaction.from.name} paid Bank ${amount}`
       case 'bankruptcy-transfer':
-        return `${transaction.from.name} went bankrupt paying ${transaction.to.name}`
       case 'bankruptcy-bank':
-        return `${transaction.from.name} went bankrupt paying Bank`
+        return t(`transaction.${type}`, params)
       default:
-        return 'Unknown transaction'
+        return t('transaction.unknown')
     }
   }
 

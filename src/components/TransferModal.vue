@@ -2,6 +2,7 @@
 import { shallowRef, computed, watch } from 'vue'
 import { onClickOutside } from '@vueuse/core'
 import { useGameState } from '../composables/useGameState'
+import { useI18n } from '../composables/useI18n'
 import { useTransactions } from '../composables/useTransactions'
 import PlayerCard from './PlayerCard.vue'
 import PixelAvatar from './PixelAvatar.vue'
@@ -15,6 +16,7 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'transfer-complete'])
 
+const { t } = useI18n()
 const { activePlayers } = useGameState()
 const { transferBetweenPlayers } = useTransactions()
 
@@ -22,7 +24,7 @@ const modalRef = shallowRef(null)
 const fromPlayer = shallowRef(null)
 const toPlayer = shallowRef(null)
 const amount = shallowRef('')
-const errorMessage = shallowRef('')
+const error = shallowRef(null)
 const step = shallowRef(1)
 
 const QUICK_AMOUNTS = [1, 2, 3, 4, 5, 10]
@@ -51,7 +53,7 @@ function resetForm() {
   fromPlayer.value = null
   toPlayer.value = null
   amount.value = ''
-  errorMessage.value = ''
+  error.value = null
   step.value = 1
 }
 
@@ -74,7 +76,7 @@ function setQuickAmount(value) {
 }
 
 function handleTransfer() {
-  errorMessage.value = ''
+  error.value = null
   
   const result = transferBetweenPlayers(
     fromPlayer.value.id,
@@ -83,7 +85,7 @@ function handleTransfer() {
   )
   
   if (!result.success) {
-    errorMessage.value = result.error
+    error.value = result.error
     return
   }
   
@@ -113,10 +115,10 @@ function goBack() {
             @click="goBack"
             class="p-2 rounded-full hover:bg-gray-100 transition-all"
           >
-            ← Back
+            ← {{ t('transfer.back') }}
           </button>
           <h2 class="font-display text-2xl font-bold text-gray-800 flex-1 text-center">
-            {{ step === 1 ? '💸 Who is paying?' : step === 2 ? '🎯 Pay to who?' : '🪙 How many?' }}
+            {{ step === 1 ? `💸 ${t('transfer.from')}` : step === 2 ? `🎯 ${t('transfer.to')}` : `🪙 ${t('transfer.amount')}` }}
           </h2>
           <button
             @click="handleClose"
@@ -143,7 +145,7 @@ function goBack() {
               <PixelAvatar :avatar-id="fromPlayer.avatarId" />
             </div>
             <span class="font-display font-bold" :class="fromPlayer.color.text">
-              {{ fromPlayer.name }} pays →
+              {{ t('transfer.pays', { name: fromPlayer.name }) }} →
             </span>
           </div>
           
@@ -209,11 +211,11 @@ function goBack() {
           </div>
 
           <p class="text-sm text-gray-500 text-center">
-            {{ fromPlayer.name }} has {{ fromPlayer.balance }} coins
+            {{ t('transfer.has', { name: fromPlayer.name, amount: fromPlayer.balance }) }} 🪙
           </p>
 
-          <p v-if="errorMessage" class="text-monopoly-red font-semibold text-center">
-            {{ errorMessage }}
+          <p v-if="error" class="text-monopoly-red font-semibold text-center">
+            {{ t(error.key, error.params) }}
           </p>
 
           <button
@@ -225,7 +227,7 @@ function goBack() {
               ? 'bg-monopoly-green hover:bg-monopoly-green/90' 
               : 'bg-gray-300 cursor-not-allowed shadow-none'"
           >
-            Transfer {{ Number(amount || 0) }} 🪙
+            {{ t('transfer.submit') }} {{ Number(amount || 0) }} 🪙
           </button>
         </div>
       </div>

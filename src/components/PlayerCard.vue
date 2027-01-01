@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, shallowRef, watch } from 'vue'
 import { useTransition } from '@vueuse/core'
 import { COIN_FLIGHT_MS } from '../composables/useEffects'
+import { useI18n } from '../composables/useI18n'
 import { useSound } from '../composables/useSound'
 import PixelAvatar from './PixelAvatar.vue'
 
@@ -22,6 +23,7 @@ const props = defineProps({
 
 const emit = defineEmits(['select', 'bank-action'])
 
+const { t } = useI18n()
 const { chirp } = useSound()
 
 const mood = shallowRef('idle')
@@ -74,7 +76,7 @@ function handleClick() {
   >
     <div v-if="player.isBankrupt" class="absolute inset-0 z-10 flex items-center justify-center">
       <span class="font-display text-2xl font-bold text-white bg-black/50 px-4 py-2 rounded-xl -rotate-12">
-        BANKRUPT
+        {{ t('card.bankrupt') }}
       </span>
     </div>
 
@@ -109,7 +111,7 @@ function handleClick() {
       </span>
       
       <p v-if="isLowBalance && !player.isBankrupt" class="text-xs mt-1 opacity-80" :class="player.color.text">
-        ⚠️ Low balance!
+        ⚠️ {{ t('card.lowBalance') }}
       </p>
     </div>
 
@@ -120,18 +122,18 @@ function handleClick() {
       <button
         @click.stop="emit('bank-action', { type: 'receive', player })"
         class="flex-1 py-2 rounded-xl bg-white/30 hover:bg-white/50 
-               font-display font-semibold text-sm transition-all"
+               font-display font-semibold text-xs sm:text-sm whitespace-nowrap transition-all"
         :class="player.color.text"
       >
-        + Bank
+        + {{ t('card.bank') }}
       </button>
       <button
         @click.stop="emit('bank-action', { type: 'pay', player })"
         class="flex-1 py-2 rounded-xl bg-white/30 hover:bg-white/50 
-               font-display font-semibold text-sm transition-all"
+               font-display font-semibold text-xs sm:text-sm whitespace-nowrap transition-all"
         :class="player.color.text"
       >
-        − Bank
+        − {{ t('card.bank') }}
       </button>
     </div>
   </div>

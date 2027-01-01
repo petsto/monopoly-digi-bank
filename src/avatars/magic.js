@@ -1,6 +1,6 @@
 export default [
   {
-    id: 'unicorn', name: 'Unicorn', motion: 'hop', lid: '#d9cdf0',
+    id: 'unicorn', motion: 'hop', lid: '#d9cdf0',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', W: '#fdfaff', L: '#ddd2f2', D: '#b3a2d8', Y: '#ffc93c', y: '#fff0a8', o: '#e0962a', P: '#ff7eb6', p: '#ffb8d8', V: '#a56bf0', v: '#cda6ff', B: '#4cc4f5', b: '#a5e6ff', N: '#ffb3cf', M: '#8a5a9c' },
     rows: [
       '...KK..........KK...............',
@@ -57,7 +57,7 @@ export default [
     },
   },
   {
-    id: 'cat', name: 'Cat', motion: 'sway', lid: '#8478ad',
+    id: 'cat', motion: 'sway', lid: '#8478ad',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', G: '#a99fd0', g: '#cdc5ea', S: '#8579b4', D: '#5d5189', P: '#ff9dbf', N: '#ff6f91', W: '#f6f1ff', w: '#d8cfee', R: '#f0476e', Y: '#ffc93c', y: '#fff0a8' },
     rows: [
       '................................',
@@ -114,7 +114,7 @@ export default [
     },
   },
   {
-    id: 'bunny', name: 'Bunny', motion: 'hop', lid: '#c99a6c',
+    id: 'bunny', motion: 'hop', lid: '#c99a6c',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', W: '#efc496', w: '#ffe0bb', L: '#d3a070', D: '#a87246', P: '#ff9dbf', N: '#e8557f', C: '#fff8ea', c: '#ead7c2', M: '#8f3a52' },
     rows: [
       '..........KK........KK..........',
@@ -169,7 +169,7 @@ export default [
     },
   },
   {
-    id: 'fox', name: 'Fox', motion: 'sway', lid: '#dc6a2a',
+    id: 'fox', motion: 'sway', lid: '#dc6a2a',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', O: '#ff8a3c', o: '#ffb06a', D: '#dd6526', R: '#a8431c', W: '#fff4e3', w: '#ecd3ba', B: '#5a3040', b: '#7d4a58', P: '#ff9a8a', M: '#a03a3a' },
     rows: [
       '....K................K..........',
@@ -226,7 +226,7 @@ export default [
     },
   },
   {
-    id: 'panda', name: 'Panda', motion: 'bob', lid: '#6a5c8a',
+    id: 'panda', motion: 'bob', lid: '#6a5c8a',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', W: '#fdfcff', L: '#d9d6ea', l: '#b7b2d2', D: '#4c4063', d: '#6f6190', Q: '#392e4d', P: '#ffb0c8', G: '#6cc04a', g: '#a9e77f', F: '#3f8f3a', M: '#8f3a52' },
     rows: [
       '..........................K.....',
@@ -288,7 +288,7 @@ export default [
     },
   },
   {
-    id: 'princess', name: 'Princess', motion: 'sway', lid: '#e8b394',
+    id: 'princess', motion: 'sway', lid: '#e8b394',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', Y: '#ffc93c', y: '#fff0a8', o: '#dd922c', R: '#f2487f', J: '#5ce0f0', h: '#ffd968', l: '#fff1b0', D: '#e3a63f', d: '#b8752e', S: '#ffdcc0', s: '#eeb092', C: '#ff9f9f', P: '#ff8ac2', p: '#ffbadb', Q: '#d6559a', q: '#a23a7c', M: '#a8324a', W: '#fff6fb' },
     rows: [
       '.......K......KKKK......K.......',
@@ -342,7 +342,7 @@ export default [
     },
   },
   {
-    id: 'fairy', name: 'Fairy', motion: 'float', lid: '#a9683e',
+    id: 'fairy', motion: 'float', lid: '#a9683e',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', S: '#c98252', s: '#a2623a', C: '#e8735f', M: '#7a2638', R: '#e85a6a', G: '#7ed957', g: '#bdf58c', L: '#46a53e', l: '#2c7a3c', B: '#8fdff5', b: '#5bb8e0', W: '#e2fbff', Y: '#ffc93c', y: '#fff5b8', h: '#6b3a2a', i: '#95583c', d: '#4a2520', P: '#ff8ac2' },
     rows: [
       '...............KK...............',
@@ -397,7 +397,7 @@ export default [
     },
   },
   {
-    id: 'mermaid', name: 'Mermaid', motion: 'float', lid: '#d49a6e',
+    id: 'mermaid', motion: 'float', lid: '#d49a6e',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', h: '#3f62c9', l: '#7fa4f5', d: '#2a3f8f', Y: '#ffd23f', y: '#fff3b0', S: '#f0b585', s: '#d08f62', C: '#f08a78', M: '#a8324a', R: '#ff8f8f', P: '#ff8a5c', p: '#ffc09a', q: '#d45f3a', T: '#c86be0', D: '#8a3fae', A: '#f5b8ff' },
     rows: [
       '................................',
@@ -451,7 +451,7 @@ export default [
     },
   },
   {
-    id: 'butterfly', name: 'Butterfly', motion: 'float', lid: '#d9a83a',
+    id: 'butterfly', motion: 'float', lid: '#d9a83a',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', O: '#4a8ef0', o: '#2f62c4', L: '#8cc4ff', Y: '#d5efff', P: '#ff9838', p: '#ffc26a', Q: '#dd6a2c', W: '#fff0b0', B: '#ffe27a', b: '#fff5bf', D: '#d9a83a', C: '#ff8f8f', R: '#ff7eb6', M: '#a8324a' },
     rows: [
       '................................',
@@ -522,7 +522,7 @@ export default [
     },
   },
   {
-    id: 'owl', name: 'Owl', motion: 'bob', lid: '#d9b994',
+    id: 'owl', motion: 'bob', lid: '#d9b994',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', B: '#a9714b', b: '#cf9666', D: '#774a35', d: '#553228', W: '#fff4dd', w: '#ecd2ac', O: '#ffa62b', o: '#ffd074', Q: '#d97a1c', T: '#f0cf9c', L: '#c99763' },
     rows: [
       '................................',
@@ -574,7 +574,7 @@ export default [
     },
   },
   {
-    id: 'penguin', name: 'Penguin', motion: 'sway', lid: '#c3cbe8',
+    id: 'penguin', motion: 'sway', lid: '#c3cbe8',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', N: '#4a5fa8', L: '#7f96dd', D: '#35437f', W: '#fdfdff', w: '#d3daf0', P: '#ff7eb6', p: '#ffbbd9', q: '#d0508e', O: '#ffa62b', o: '#ffd074', Q: '#d97a1c', C: '#ffb3cf', R: '#f04f5f', r: '#ff8a8f', S: '#b8324f' },
     rows: [
       '................................',
@@ -625,7 +625,7 @@ export default [
     },
   },
   {
-    id: 'witch', name: 'Witch', motion: 'float', lid: '#e8b896',
+    id: 'witch', motion: 'float', lid: '#e8b896',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', V: '#7a4fd0', L: '#a887f0', l: '#cfb8ff', D: '#55339c', d: '#3a2170', Y: '#ffd23f', y: '#fff5b8', o: '#d99226', S: '#ffe0c4', s: '#eeb596', C: '#ff9f9f', M: '#a83250', R: '#ff7a8a', h: '#ff8433', i: '#ffb36b', q: '#c9551d' },
     rows: [
       '................KKKKKK..........',
@@ -679,7 +679,7 @@ export default [
     },
   },
   {
-    id: 'ladybug', name: 'Ladybug', motion: 'zoom', lid: '#e6b080',
+    id: 'ladybug', motion: 'zoom', lid: '#e6b080',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', R: '#f23d45', r: '#ff7a70', D: '#b3223b', W: '#ffd0c4', F: '#ffdcb0', f: '#eab084', P: '#ff9d8f', B: '#473a58', b: '#6d5d85', M: '#a8324a' },
     rows: [
       '................................',
@@ -733,7 +733,7 @@ export default [
     },
   },
   {
-    id: 'bee', name: 'Bee', motion: 'zoom', lid: '#eeb02c',
+    id: 'bee', motion: 'zoom', lid: '#eeb02c',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', Y: '#ffd23f', L: '#ffec94', W: '#fffbe0', O: '#eda526', A: '#bf7420', B: '#4a3548', b: '#73566a', c: '#c4ecff', w: '#f2fcff', d: '#86bfe6', C: '#ff8f70', M: '#8a3040', T: '#ff7f86' },
     rows: [
       '................KK..............',
@@ -790,7 +790,7 @@ export default [
     },
   },
   {
-    id: 'koala', name: 'Koala', motion: 'bob', lid: '#8d9cb4',
+    id: 'koala', motion: 'bob', lid: '#8d9cb4',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', G: '#a9b8cc', L: '#c7d3e2', W: '#eef3fa', D: '#8696ae', A: '#66758f', P: '#ffb3cf', Q: '#e58fb0', N: '#453a55', n: '#7a6b8f', C: '#ffa3b5', F: '#6cc04a', f: '#3f8f3a', l: '#a4e07a', M: '#5a3f5a' },
     rows: [
       '................................',
@@ -855,7 +855,7 @@ export default [
     },
   },
   {
-    id: 'ballerina', name: 'Ballerina', motion: 'sway', lid: '#85492d',
+    id: 'ballerina', motion: 'sway', lid: '#85492d',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', S: '#a5633f', s: '#824729', l: '#c4835a', C: '#d8655f', M: '#6d2430', h: '#4b3550', g: '#33253c', j: '#775a82', P: '#ffb3d9', L: '#ffdcee', W: '#fff6fb', Q: '#e87fb8', R: '#b9508c', Y: '#ffd76a' },
     rows: [
       '..............KKKK..............',
@@ -910,7 +910,7 @@ export default [
     },
   },
   {
-    id: 'warrior-princess', name: 'Warrior', motion: 'hop', lid: '#a5623c',
+    id: 'warrior-princess', motion: 'hop', lid: '#a5623c',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', R: '#f04f5f', r: '#ff8c8c', Q: '#b8324f', q: '#7d2440', Y: '#ffc93c', L: '#fff0a0', O: '#d98e24', A: '#a05f1c', S: '#c07a4c', s: '#9a5836', l: '#dc9c6c', C: '#e8705a', M: '#7d2436', W: '#f6fbff', w: '#c3d2e6', x: '#8a9bb8', B: '#2f9fd8', b: '#8fdcff', D: '#1f6da8', h: '#54332f', g: '#7c5045' },
     rows: [
       '...........KKKKKKKK.............',
@@ -958,7 +958,7 @@ export default [
     },
   },
   {
-    id: 'cupcake', name: 'Cupcake', motion: 'bob', lid: '#5fc2c0',
+    id: 'cupcake', motion: 'bob', lid: '#5fc2c0',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', R: '#f03a4f', r: '#b8223f', i: '#ffb3b8', g: '#5a9e42', P: '#ff9ecb', L: '#ffcfe6', W: '#fff3fa', Q: '#e772aa', q: '#b74c88', Y: '#ffe04d', B: '#5cc6fa', V: '#9a6bea', T: '#84e3db', t: '#c2f7ef', U: '#54b5b6', u: '#36898f', C: '#ff9d9d', M: '#7a2f4a' },
     rows: [
       '..................gg............',
@@ -1012,7 +1012,7 @@ export default [
     },
   },
   {
-    id: 'star', name: 'Star', motion: 'float', lid: '#f0b32c',
+    id: 'star', motion: 'float', lid: '#f0b32c',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', Y: '#ffd53d', L: '#ffeb8c', W: '#fffbd8', O: '#f2a92c', A: '#c97a20', C: '#ff9270', c: '#ffb89c', M: '#8a3040', T: '#ff7f86', S: '#ff8ac2', s: '#ffd0e6', B: '#7ccff5' },
     rows: [
       '................................',
@@ -1061,7 +1061,7 @@ export default [
     },
   },
   {
-    id: 'rainbow-cloud', name: 'Rainbow', motion: 'float', lid: '#c3d6f2',
+    id: 'rainbow-cloud', motion: 'float', lid: '#c3d6f2',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', R: '#ff5d6c', O: '#ff9a3d', Y: '#ffd93f', G: '#6fd36a', B: '#4aa8f0', V: '#9a78ea', r: '#ffa3a3', y: '#fff3a8', b: '#a6dcff', o: '#ffc98a', v: '#c9b5ff', g: '#b6f0a4', W: '#fdfeff', w: '#e4effc', L: '#c0d7f5', D: '#94b4e2', C: '#ffa9c6', M: '#7a3f6a', T: '#ff8fa8' },
     rows: [
       '................................',
@@ -1122,7 +1122,7 @@ export default [
     },
   },
   {
-    id: 'flower', name: 'Flower', motion: 'sway', lid: '#f0b83a',
+    id: 'flower', motion: 'sway', lid: '#f0b83a',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', P: '#9a86f7', L: '#c9bdff', W: '#ebe5ff', Q: '#6f5ad4', Y: '#ffe066', y: '#fff3b0', O: '#f2b134', A: '#c9822a', C: '#ff9a80', M: '#8a3040', T: '#ff7f86', G: '#6cc04a', g: '#a4e07a', F: '#3f8f3a', f: '#2c6a34' },
     rows: [
       '..............KKKK..............',
@@ -1192,7 +1192,7 @@ export default [
     },
   },
   {
-    id: 'hedgehog', name: 'Hedgehog', motion: 'bob', lid: '#eec498',
+    id: 'hedgehog', motion: 'bob', lid: '#eec498',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', B: '#8c6148', D: '#694536', d: '#47303a', L: '#b98a63', l: '#dbb184', T: '#ffe0b8', t: '#fff2dc', s: '#e5b586', a: '#bd8560', C: '#ff9d8f', R: '#f03a4f', r: '#b8223f', i: '#ffb8b8', G: '#6cc04a', g: '#3f8f3a', M: '#8a3040', P: '#f59a9a' },
     rows: [
       '......................KK........',
@@ -1248,7 +1248,7 @@ export default [
     },
   },
   {
-    id: 'flamingo', name: 'Flamingo', motion: 'sway', lid: '#e2548c',
+    id: 'flamingo', motion: 'sway', lid: '#e2548c',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', P: '#ff6fa3', L: '#ffa5c6', l: '#ffd3e2', Q: '#dd4a84', q: '#a82f66', W: '#fff4e3', w: '#e8cdb8', O: '#ff9838', o: '#c96a26', C: '#ff4f7d', N: '#4a3548' },
     rows: [
       '................................',
@@ -1303,7 +1303,7 @@ export default [
     },
   },
   {
-    id: 'ice-cream', name: 'Ice Cream', motion: 'hop', lid: '#7ed3b2',
+    id: 'ice-cream', motion: 'hop', lid: '#7ed3b2',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', G: '#a5f0cf', L: '#cffae5', W: '#f4fffa', N: '#6fcaa8', n: '#439a80', C: '#ff9fb0', O: '#f5b55c', o: '#ffd68f', D: '#cf8638', d: '#97582a', B: '#7a4a35', b: '#a86c4c', h: '#55302a', M: '#7a2f4a', T: '#ff7f95' },
     rows: [
       '........................KK......',
@@ -1347,7 +1347,7 @@ export default [
     },
   },
   {
-    id: 'hero-girl', name: 'Hero Girl', motion: 'zoom', lid: '#1f7fb4',
+    id: 'hero-girl', motion: 'zoom', lid: '#1f7fb4',
     palette: { K: '#2b2233', E: '#2b2233', H: '#ffffff', h: '#4a3d6b', g: '#342a50', j: '#7f70ad', S: '#e8ab78', s: '#c4834f', l: '#fccb9c', T: '#2fa8dc', t: '#7fdcff', U: '#1c6e9c', C: '#f08070', M: '#a8324a', R: '#f04f5f', r: '#ff8c8c', Q: '#b8324f', q: '#7d2440', B: '#2f7fd8', b: '#6fb2ff', D: '#1f559e', Y: '#ffd23f', y: '#fff0a0', O: '#d98e24' },
     rows: [
       '................................',

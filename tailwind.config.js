@@ -23,7 +23,8 @@ export default {
         'board-brown': '#8B4513',
       },
       fontFamily: {
-        'display': ['Fredoka', 'Comic Sans MS', 'cursive'],
+        // Must cover Latin Extended and Cyrillic, so every language looks the same
+        'display': ['Balsamiq Sans', 'Comic Sans MS', 'cursive'],
         'body': ['Nunito', 'sans-serif'],
       },
       boxShadow: {

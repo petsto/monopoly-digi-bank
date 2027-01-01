@@ -1,7 +1,8 @@
 <script setup>
 import { computed, reactive, shallowRef } from 'vue'
-import { AVATAR_SETS, getAvatar, getAvatarSetId, randomAvatarId } from '../avatars'
+import { AVATAR_SETS, getAvatarSetId, randomAvatarId } from '../avatars'
 import { PLAYER_COLORS } from '../composables/playerColors'
+import { useI18n } from '../composables/useI18n'
 import { useSound } from '../composables/useSound'
 import PixelAvatar from './PixelAvatar.vue'
 
@@ -19,6 +20,7 @@ const props = defineProps({
 
 const emit = defineEmits(['submit', 'cancel'])
 
+const { t } = useI18n()
 const { play, chirp } = useSound()
 
 const takenColors = computed(() => props.otherPlayers.map(p => p.color.hex))
@@ -35,7 +37,7 @@ const draft = reactive({
 
 const activeSetId = shallowRef(getAvatarSetId(draft.avatarId))
 const activeSet = computed(() => AVATAR_SETS.find(set => set.id === activeSetId.value))
-const errorMessage = shallowRef('')
+const errorKey = shallowRef('')
 
 function selectAvatar(avatarId) {
   draft.avatarId = avatarId
@@ -51,8 +53,8 @@ function surpriseMe() {
 function handleSubmit() {
   const name = draft.name.trim()
   const isTaken = props.otherPlayers.some(p => p.name.toLowerCase() === name.toLowerCase())
-  errorMessage.value = !name ? 'Please enter a name' : isTaken ? 'This name is already taken' : ''
-  if (errorMessage.value) {
+  errorKey.value = !name ? 'error.nameMissing' : isTaken ? 'error.nameTaken' : ''
+  if (errorKey.value) {
     play('error')
     return
   }
@@ -68,10 +70,10 @@ function handleSubmit() {
       </div>
       <div class="flex-1 min-w-0">
         <p class="font-display font-bold text-xl truncate" :class="draft.color.text">
-          {{ draft.name.trim() || 'Your name' }}
+          {{ draft.name.trim() || t('editor.yourName') }}
         </p>
         <p class="text-sm opacity-80 truncate" :class="draft.color.text">
-          {{ getAvatar(draft.avatarId).name }}
+          {{ t(`avatar.${draft.avatarId}`) }}
         </p>
         <button
           type="button"
@@ -80,7 +82,7 @@ function handleSubmit() {
           :class="draft.color.text"
           @click="surpriseMe"
         >
-          🎲 Surprise me
+          🎲 {{ t('editor.surprise') }}
         </button>
       </div>
     </div>
@@ -89,18 +91,18 @@ function handleSubmit() {
       <input
         v-model="draft.name"
         type="text"
-        placeholder="Enter player name..."
-        aria-label="Player name"
+        :placeholder="t('editor.namePlaceholder')"
+        :aria-label="t('editor.nameLabel')"
         maxlength="20"
         class="input-playful"
       />
-      <p v-if="errorMessage" role="alert" class="text-monopoly-red font-semibold text-sm mt-2">
-        {{ errorMessage }}
+      <p v-if="errorKey" role="alert" class="text-monopoly-red font-semibold text-sm mt-2">
+        {{ t(errorKey) }}
       </p>
     </div>
 
     <div>
-      <h3 class="font-display font-semibold text-gray-700 mb-2">🎨 Pick a color</h3>
+      <h3 class="font-display font-semibold text-gray-700 mb-2">🎨 {{ t('editor.pickColor') }}</h3>
       <div class="grid grid-cols-6 gap-2 justify-items-center">
         <button
           v-for="color in PLAYER_COLORS"
@@ -114,16 +116,16 @@ function handleSubmit() {
               : 'border-white shadow enabled:hover:scale-110',
           ]"
           :disabled="takenColors.includes(color.hex)"
-          :aria-label="color.name"
+          :aria-label="t(`color.${color.id}`)"
           :aria-pressed="draft.color.hex === color.hex"
-          :title="takenColors.includes(color.hex) ? `${color.name} is taken` : color.name"
+          :title="takenColors.includes(color.hex) ? t('editor.colorTaken', { color: t(`color.${color.id}`) }) : t(`color.${color.id}`)"
           @click="draft.color = color"
         ></button>
       </div>
     </div>
 
     <div>
-      <h3 class="font-display font-semibold text-gray-700 mb-2">👾 Pick a buddy</h3>
+      <h3 class="font-display font-semibold text-gray-700 mb-2">👾 {{ t('editor.pickBuddy') }}</h3>
       <div class="flex gap-2 mb-2">
         <button
           v-for="set in AVATAR_SETS"
@@ -134,7 +136,7 @@ function handleSubmit() {
           :aria-pressed="activeSetId === set.id"
           @click="activeSetId = set.id"
         >
-          {{ set.label }}
+          {{ set.icon }} {{ t(`avatarSet.${set.id}`) }}
         </button>
       </div>
       <div class="grid grid-cols-5 gap-2">
@@ -147,7 +149,7 @@ function handleSubmit() {
           :class="draft.avatarId === avatar.id ? 'ring-4 ring-monopoly-purple' : 'enabled:hover:-translate-y-0.5'"
           :disabled="takenAvatars.includes(avatar.id)"
           :aria-pressed="draft.avatarId === avatar.id"
-          :title="avatar.name"
+          :title="t(`avatar.${avatar.id}`)"
           @click="selectAvatar(avatar.id)"
         >
           <PixelAvatar :avatar-id="avatar.id" />
@@ -162,10 +164,10 @@ function handleSubmit() {
         class="px-4 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-600 font-display font-semibold transition-all"
         @click="emit('cancel')"
       >
-        Cancel
+        {{ t('editor.cancel') }}
       </button>
       <button type="submit" data-own-sound class="btn-primary flex-1 bg-monopoly-blue hover:bg-monopoly-blue/90 text-lg">
-        {{ player ? 'Save changes' : '➕ Add player' }}
+        {{ player ? t('editor.save') : `➕ ${t('editor.add')}` }}
       </button>
     </div>
   </form>

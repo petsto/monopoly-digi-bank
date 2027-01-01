@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from '../composables/useI18n'
 import { useTransactions } from '../composables/useTransactions'
 
 const props = defineProps({
@@ -11,6 +12,7 @@ const props = defineProps({
 
 const emit = defineEmits(['close'])
 
+const { t } = useI18n()
 const { history, formatTransaction, getTransactionIcon, clearHistory } = useTransactions()
 
 const hasHistory = computed(() => history.value.length > 0)
@@ -24,7 +26,7 @@ function formatTime(timestamp) {
 }
 
 function handleClearHistory() {
-  if (confirm('Clear all transaction history?')) {
+  if (confirm(t('confirm.clearHistory'))) {
     clearHistory()
   }
 }
@@ -44,7 +46,7 @@ function handleClearHistory() {
     >
       <div class="p-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-monopoly-blue to-monopoly-purple">
         <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
-          📜 Transaction Log
+          📜 {{ t('history.title') }}
         </h2>
         <button
           @click="emit('close')"
@@ -90,10 +92,10 @@ function handleClearHistory() {
         <div v-else class="flex flex-col items-center justify-center h-full text-center py-12">
           <span class="text-6xl mb-4">📭</span>
           <p class="font-display text-lg text-gray-500">
-            No transactions yet
+            {{ t('history.empty') }}
           </p>
           <p class="text-sm text-gray-400 mt-1">
-            Start playing to see the log!
+            {{ t('history.emptyHint') }}
           </p>
         </div>
       </div>
@@ -105,7 +107,7 @@ function handleClearHistory() {
                  text-gray-500 font-display font-semibold text-sm
                  hover:border-monopoly-red hover:text-monopoly-red transition-all"
         >
-          🗑️ Clear History
+          🗑️ {{ t('history.clear') }}
         </button>
       </div>
     </div>

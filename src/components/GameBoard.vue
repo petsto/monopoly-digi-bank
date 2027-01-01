@@ -2,6 +2,7 @@
 import { shallowRef, computed, onBeforeUnmount, useTemplateRef, watch } from 'vue'
 import { useGameState } from '../composables/useGameState'
 import { useTransactions } from '../composables/useTransactions'
+import { useI18n } from '../composables/useI18n'
 import { useSound } from '../composables/useSound'
 import { COIN_FLIGHT_MS, centerOf, floatText, flyCoins, puff, sparkle } from '../composables/useEffects'
 import PlayerCard from './PlayerCard.vue'
@@ -9,6 +10,7 @@ import TransferModal from './TransferModal.vue'
 import BankActionModal from './BankActionModal.vue'
 import HistoryDrawer from './HistoryDrawer.vue'
 import GameOverModal from './GameOverModal.vue'
+import LanguageSwitcher from './LanguageSwitcher.vue'
 import SoundToggle from './SoundToggle.vue'
 
 const { 
@@ -21,6 +23,7 @@ const {
 } = useGameState()
 
 const { clearHistory } = useTransactions()
+const { t } = useI18n()
 const { play } = useSound()
 
 const BANKRUPT_SCENE_MS = 1700
@@ -85,8 +88,8 @@ const isMenuOpen = shallowRef(false)
 const bankActionType = shallowRef('receive')
 const bankActionPlayer = shallowRef(null)
 
-const toastMessage = shallowRef('')
-const toastType = shallowRef('success')
+// { icon, key, params, type }, translated when shown so it follows a language switch
+const toast = shallowRef(null)
 
 const gridCols = computed(() => {
   const count = gameState.value.players.length
@@ -104,34 +107,33 @@ function handleBankAction({ type, player }) {
   isBankModalOpen.value = true
 }
 
-function showToast(message, type = 'success') {
-  toastMessage.value = message
-  toastType.value = type
+function showToast(icon, key, { params, type = 'success' } = {}) {
+  toast.value = { icon, key, params, type }
   setTimeout(() => {
-    toastMessage.value = ''
+    toast.value = null
   }, 3000)
 }
 
 function handleTransferComplete(result) {
   animateMoney(result)
   if (result.bankruptcy) {
-    showToast(`💸 ${result.bankruptPlayer} went bankrupt!`, 'warning')
+    showToast('💸', 'toast.bankrupt', { params: { name: result.bankruptPlayer }, type: 'warning' })
   } else {
-    showToast('✅ Transfer complete!')
+    showToast('✅', 'toast.transferDone')
   }
 }
 
 function handleBankActionComplete(result) {
   animateMoney(result)
   if (result.bankruptcy) {
-    showToast(`💸 ${result.bankruptPlayer} went bankrupt!`, 'warning')
+    showToast('💸', 'toast.bankrupt', { params: { name: result.bankruptPlayer }, type: 'warning' })
   } else {
-    showToast('✅ Done!')
+    showToast('✅', 'toast.done')
   }
 }
 
 function handleEndGame() {
-  if (confirm('End the game now? The player with the highest balance wins.')) {
+  if (confirm(t('confirm.endGame'))) {
     endGameManually()
   }
 }
@@ -145,16 +147,16 @@ function handleNewGame() {
 }
 
 function handleQuickRestart() {
-  if (confirm('Restart with same players and settings?')) {
+  if (confirm(t('confirm.restart'))) {
     clearHistory()
     restartGame()
-    showToast('🔄 Game restarted!')
+    showToast('🔄', 'toast.restarted')
   }
   isMenuOpen.value = false
 }
 
 function handleFullReset() {
-  if (confirm('Start a completely new game? This will clear all players.')) {
+  if (confirm(t('confirm.newGame'))) {
     clearHistory()
     fullReset()
   }
@@ -165,17 +167,18 @@ function handleFullReset() {
 <template>
   <div class="min-h-screen flex flex-col">
     <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-30">
-      <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-        <h1 ref="bank" class="font-display text-xl font-bold text-board-brown flex items-center gap-2">
-          🎩 Monopoly Bank
+      <div class="max-w-2xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between">
+        <h1 ref="bank" class="font-display text-base sm:text-xl font-bold text-board-brown whitespace-nowrap">
+          🎩 {{ t('app.title') }}
         </h1>
         
-        <div class="flex items-center gap-1">
+        <div class="flex items-center sm:gap-1">
+          <LanguageSwitcher compact />
           <SoundToggle />
           <button
             @click="isHistoryOpen = true"
             class="p-2 rounded-xl hover:bg-gray-100 transition-all"
-            title="Transaction History"
+            :title="t('menu.history')"
           >
             📜
           </button>
@@ -184,7 +187,7 @@ function handleFullReset() {
             <button
               @click="isMenuOpen = !isMenuOpen"
               class="p-2 rounded-xl hover:bg-gray-100 transition-all"
-              title="Menu"
+              :title="t('menu.menu')"
             >
               ⚙️
             </button>
@@ -197,20 +200,20 @@ function handleFullReset() {
                 @click="handleQuickRestart"
                 class="w-full px-4 py-3 text-left font-body hover:bg-gray-50 transition-all flex items-center gap-2"
               >
-                🔄 Restart Game
+                🔄 {{ t('menu.restart') }}
               </button>
               <button
                 @click="handleEndGame"
                 class="w-full px-4 py-3 text-left font-body hover:bg-gray-50 transition-all flex items-center gap-2"
               >
-                🏁 End Game
+                🏁 {{ t('menu.endGame') }}
               </button>
               <hr class="border-gray-100" />
               <button
                 @click="handleFullReset"
                 class="w-full px-4 py-3 text-left font-body text-monopoly-red hover:bg-red-50 transition-all flex items-center gap-2"
               >
-                🗑️ New Game
+                🗑️ {{ t('menu.newGame') }}
               </button>
             </div>
           </div>
@@ -245,22 +248,22 @@ function handleFullReset() {
           class="w-full btn-primary bg-gradient-to-r from-monopoly-blue to-monopoly-purple 
                  hover:from-monopoly-blue/90 hover:to-monopoly-purple/90 text-xl py-4"
         >
-          💸 Transfer Money
+          💸 {{ t('board.transfer') }}
         </button>
       </div>
     </div>
 
     <div 
-      v-if="toastMessage"
+      v-if="toast"
       class="fixed bottom-28 inset-x-4 z-50 flex justify-center pointer-events-none"
     >
       <div 
         class="px-6 py-3 rounded-2xl shadow-playful font-display font-bold animate-pop"
-        :class="toastType === 'warning' 
+        :class="toast.type === 'warning' 
           ? 'bg-monopoly-orange text-white' 
           : 'bg-white text-gray-800'"
       >
-        {{ toastMessage }}
+        {{ toast.icon }} {{ t(toast.key, toast.params) }}
       </div>
     </div>
 

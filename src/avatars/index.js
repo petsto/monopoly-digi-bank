@@ -2,8 +2,8 @@ import adventure from './adventure'
 import magic from './magic'
 
 export const AVATAR_SETS = [
-  { id: 'adventure', label: '🚀 Adventure', avatars: adventure },
-  { id: 'magic', label: '🦄 Magic', avatars: magic },
+  { id: 'adventure', icon: '🚀', avatars: adventure },
+  { id: 'magic', icon: '🦄', avatars: magic },
 ]
 
 export const ALL_AVATARS = AVATAR_SETS.flatMap(set => set.avatars)
