@@ -7,6 +7,12 @@ const MAX_HISTORY_LENGTH = 50
 
 const transactionHistory = useLocalStorage('monopoly-bank-history', [])
 
+/** Returns null for anything that isn't a positive, finite number. */
+function parseAmount(value) {
+  const amount = Number(value)
+  return Number.isFinite(amount) && amount > 0 ? amount : null
+}
+
 export function useTransactions() {
   const { t } = useI18n()
   const { 
@@ -46,9 +52,13 @@ export function useTransactions() {
     if (fromPlayer.isBankrupt) {
       return { success: false, error: { key: 'error.isBankrupt', params: { name: fromPlayer.name } } }
     }
+
+    if (toPlayer.isBankrupt) {
+      return { success: false, error: { key: 'error.isBankrupt', params: { name: toPlayer.name } } }
+    }
     
-    const transferAmount = Math.abs(Number(amount))
-    if (transferAmount <= 0) {
+    const transferAmount = parseAmount(amount)
+    if (transferAmount === null) {
       return { success: false, error: { key: 'error.invalidAmount' } }
     }
 
@@ -105,8 +115,8 @@ export function useTransactions() {
       return { success: false, error: { key: 'error.isBankrupt', params: { name: player.name } } }
     }
     
-    const receiveAmount = Math.abs(Number(amount))
-    if (receiveAmount <= 0) {
+    const receiveAmount = parseAmount(amount)
+    if (receiveAmount === null) {
       return { success: false, error: { key: 'error.invalidAmount' } }
     }
     
@@ -132,8 +142,8 @@ export function useTransactions() {
       return { success: false, error: { key: 'error.isBankrupt', params: { name: player.name } } }
     }
     
-    const payAmount = Math.abs(Number(amount))
-    if (payAmount <= 0) {
+    const payAmount = parseAmount(amount)
+    if (payAmount === null) {
       return { success: false, error: { key: 'error.invalidAmount' } }
     }
     

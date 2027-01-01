@@ -12,8 +12,8 @@ No install, no account.
 <br>
 
 ![Vue 3](https://img.shields.io/badge/Vue_3-42b883?style=flat-square&logo=vuedotjs&logoColor=white)
-![Vite 7](https://img.shields.io/badge/Vite_7-646cff?style=flat-square&logo=vite&logoColor=white)
-![Tailwind CSS 3](https://img.shields.io/badge/Tailwind_CSS_3-0ea5e9?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vite 8](https://img.shields.io/badge/Vite_8-646cff?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS_4-0ea5e9?style=flat-square&logo=tailwindcss&logoColor=white)
 ![6 languages](https://img.shields.io/badge/languages-6-E67E22?style=flat-square)
 
 </div>
@@ -80,7 +80,7 @@ The app starts in your browser's language if it's on the list, and you can switc
 
 ## Run it locally
 
-You need Node.js 20.19+ or 22.12+.
+You need Node.js 22.12+ or 24+.
 
 ```bash
 git clone https://github.com/petsto/monopoly-digi-bank.git
@@ -89,7 +89,7 @@ npm install
 npm run dev
 ```
 
-Then open [localhost:5173](http://localhost:5173). `npm run build` creates a production build in `dist/`.
+Then open [localhost:5173](http://localhost:5173). `npm run build` creates a production build in `dist/`, and `npm test` runs the tests.
 
 ### Under the hood
 

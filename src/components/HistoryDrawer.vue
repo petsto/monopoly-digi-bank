@@ -44,7 +44,7 @@ function handleClearHistory() {
       class="drawer overflow-hidden flex flex-col"
       :class="isOpen ? 'drawer-open' : 'drawer-closed'"
     >
-      <div class="p-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-monopoly-blue to-monopoly-purple">
+      <div class="p-4 border-b border-gray-100 flex items-center justify-between bg-linear-to-r from-monopoly-blue to-monopoly-purple">
         <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
           📜 {{ t('history.title') }}
         </h2>

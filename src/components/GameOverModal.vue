@@ -57,7 +57,7 @@ function handleNewGame() {
         <div
           v-for="piece in confettiPieces"
           :key="piece.id"
-          class="absolute w-3 h-3 rounded-sm"
+          class="absolute w-3 h-3 rounded-xs"
           :style="{
             backgroundColor: piece.color,
             left: piece.left + '%',
