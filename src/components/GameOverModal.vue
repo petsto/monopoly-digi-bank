@@ -24,7 +24,7 @@ watch(() => props.isOpen, (isOpen) => {
   if (isOpen) {
     generateConfetti()
   }
-})
+}, { immediate: true })
 
 function generateConfetti() {
   const colors = ['#E74C3C', '#3498DB', '#2ECC71', '#F1C40F', '#9B59B6', '#E67E22']
@@ -135,7 +135,7 @@ function handleNewGame() {
   </Teleport>
 </template>
 
-<style scoped>
+<style>
 @keyframes confetti {
   0% {
     transform: translateY(0) rotate(0deg);
